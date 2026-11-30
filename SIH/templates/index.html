@@ -1,0 +1,3231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kharid Saathi — Farmer Procurement Slot Booking System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --ink: #14241A;
+      --slate: #5E6F63;
+      --line: #D8E0D6;
+      --bg: #F2F5EF;
+      --paper: #FFFFFF;
+      --green: #15723A;
+      --green-soft: #DFF0E5;
+      --gold: #E09A08;
+      --gold-soft: #FDF0D2;
+      --red: #B33C10;
+      --red-soft: #FBE5D9;
+      --blue: #1B4F8A;
+      --blue-soft: #E1ECF8;
+      --r: 12px;
+    }
+
+    :root:not([data-theme="light"]) {
+      @media(prefers-color-scheme:dark) {
+        --ink: #E9F1E7;
+        --slate: #A1B2A3;
+        --line: #32412F;
+        --bg: #111811;
+        --paper: #1A231A;
+        --green-soft: #12301C;
+        --gold-soft: #392C0C;
+        --red-soft: #34140A;
+        --blue-soft: #12233A;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --ink: #E9F1E7;
+      --slate: #A1B2A3;
+      --line: #32412F;
+      --bg: #111811;
+      --paper: #1A231A;
+      --green-soft: #12301C;
+      --gold-soft: #392C0C;
+      --red-soft: #34140A;
+      --blue-soft: #12233A
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Anek Devanagari", "Noto Sans Devanagari", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.5
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+      color: inherit
+    }
+
+    button {
+      border: 0;
+      background: none;
+      cursor: pointer
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+      border-radius: 6px
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      line-height: 1.2
+    }
+
+    p {
+      margin: 0
+    }
+
+    .shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px
+    }
+
+    /* header */
+    header.site {
+      background: var(--paper);
+      border-bottom: 2px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 30
+    }
+
+    .headbar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 10px 20px
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-right: auto
+    }
+
+    .logo svg {
+      width: 34px;
+      height: 34px;
+      flex: none
+    }
+
+    .logo b {
+      display: block;
+      font-size: 1.1rem;
+      line-height: 1.1
+    }
+
+    .logo span {
+      font-size: .72rem;
+      color: var(--slate)
+    }
+
+    .seg {
+      display: inline-flex;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      overflow: hidden;
+      flex: none
+    }
+
+    .seg button {
+      padding: 7px 15px;
+      font-size: .85rem;
+      font-weight: 600;
+      white-space: nowrap
+    }
+
+    .seg button[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--paper)
+    }
+
+    @media(max-width:640px) {
+      .headbar {
+        padding: 10px 16px;
+        justify-content: center
+      }
+
+      .logo {
+        margin-right: 0;
+        width: 100%;
+        justify-content: center;
+        margin-bottom: 2px
+      }
+
+      .seg button {
+        padding: 8px 12px;
+        font-size: .82rem
+      }
+    }
+
+    /* live db badge */
+    .db-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--green-soft);
+      border: 1.5px solid var(--green);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: .78rem;
+      font-weight: 700;
+      color: var(--green)
+    }
+
+    .db-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--green);
+      border-radius: 50%;
+      display: inline-block;
+      animation: pulse 2s infinite
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: .4
+      }
+    }
+
+    /* step bar */
+    .stepbar {
+      background: var(--paper);
+      border-bottom: 1.5px solid var(--line);
+      overflow-x: auto
+    }
+
+    .stepbar .row {
+      display: flex;
+      gap: 0;
+      min-width: max-content
+    }
+
+    .stepbar button {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 13px 18px;
+      border-right: 1px solid var(--line);
+      white-space: nowrap;
+      color: var(--slate)
+    }
+
+    .stepbar button:last-child {
+      border-right: 0
+    }
+
+    .stepbar button[aria-current="page"] {
+      background: var(--green-soft);
+      color: var(--green)
+    }
+
+    .stepbar .n {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      display: grid;
+      place-items: center;
+      font-size: .85rem;
+      font-weight: 700;
+      flex: none
+    }
+
+    .stepbar button[aria-current="page"] .n {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff
+    }
+
+    .stepbar button.done .n {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff
+    }
+
+    .stepbar .tx b {
+      display: block;
+      font-size: .95rem;
+      font-weight: 600;
+      line-height: 1.15
+    }
+
+    .stepbar .tx span {
+      font-size: .74rem;
+      opacity: .85
+    }
+
+    /* layout */
+    .main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 24px;
+      padding: 26px 0 60px
+    }
+
+    @media(max-width:980px) {
+      .main {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .page {
+      display: none
+    }
+
+    .page.on {
+      display: block
+    }
+
+    .ptitle {
+      margin-bottom: 6px;
+      font-size: 1.8rem;
+      font-weight: 800
+    }
+
+    .psub {
+      color: var(--slate);
+      margin-bottom: 20px;
+      max-width: 65ch
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: var(--r);
+      padding: 20px;
+      margin-bottom: 16px
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 4px
+    }
+
+    .card .hint {
+      color: var(--slate);
+      font-size: .9rem;
+      margin-bottom: 14px
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: .9rem;
+      margin-bottom: 5px
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      background: var(--bg)
+    }
+
+    .fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px
+    }
+
+    @media(max-width:620px) {
+      .fields {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .full {
+      grid-column: 1/-1
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      text-align: center
+    }
+
+    .btn.green {
+      background: var(--green);
+      color: #fff
+    }
+
+    .btn.dark {
+      background: var(--ink);
+      color: var(--paper)
+    }
+
+    .btn.gold {
+      background: var(--gold);
+      color: #291C00
+    }
+
+    .btn.red {
+      background: var(--red-soft);
+      color: var(--red);
+      border: 1.5px solid var(--red)
+    }
+
+    .btn.out {
+      background: var(--paper);
+      border: 1.5px solid var(--line)
+    }
+
+    .btn.block {
+      display: block;
+      width: 100%;
+      text-align: center
+    }
+
+    .btn[disabled] {
+      opacity: .45;
+      cursor: not-allowed
+    }
+
+    .btnrow {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap
+    }
+
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px
+    }
+
+    @media(max-width:620px) {
+      .tiles {
+        grid-template-columns: 1fr 1fr
+      }
+    }
+
+    .tile {
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      padding: 16px 8px;
+      text-align: center;
+      font-weight: 600
+    }
+
+    .tile[aria-pressed="true"] {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--green)
+    }
+
+    .tile em {
+      display: block;
+      font-size: 1.9rem;
+      font-style: normal;
+      margin-bottom: 4px
+    }
+
+    .tile small {
+      display: block;
+      font-weight: 700;
+      font-size: .78rem;
+      color: var(--slate);
+      margin-top: 4px
+    }
+
+    .tile[aria-pressed="true"] small {
+      color: var(--green)
+    }
+
+    .ratestrip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 6px
+    }
+
+    @media(max-width:620px) {
+      .ratestrip {
+        grid-template-columns: 1fr 1fr
+      }
+    }
+
+    .ratestrip div {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center
+    }
+
+    .ratestrip div b {
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 800
+    }
+
+    .ratestrip div span {
+      font-size: .76rem;
+      color: var(--slate)
+    }
+
+    .bigstat4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px
+    }
+
+    @media(max-width:820px) {
+      .bigstat4 {
+        grid-template-columns: 1fr 1fr
+      }
+    }
+
+    .bigstat4 div {
+      border-radius: 10px;
+      padding: 16px 10px;
+      text-align: center
+    }
+
+    .bigstat4 div b {
+      display: block;
+      font-size: 2.1rem;
+      font-weight: 800;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums
+    }
+
+    .bigstat4 div span {
+      font-size: .82rem;
+      color: var(--slate)
+    }
+
+    .stat-total {
+      background: var(--blue-soft)
+    }
+
+    .stat-done {
+      background: var(--green-soft)
+    }
+
+    .stat-yard {
+      background: var(--gold-soft)
+    }
+
+    .stat-left {
+      background: var(--red-soft)
+    }
+
+    .rateinput {
+      width: 110px;
+      padding: 8px 10px;
+      border: 1.5px solid var(--line);
+      border-radius: 8px;
+      background: var(--bg);
+      font-weight: 700
+    }
+
+    .fbtn[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--paper)
+    }
+
+    .count {
+      display: flex;
+      align-items: center;
+      gap: 18px
+    }
+
+    .count button {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      font-size: 1.6rem;
+      font-weight: 700
+    }
+
+    .count .v {
+      font-size: 2.4rem;
+      font-weight: 800;
+      min-width: 56px;
+      text-align: center;
+      font-variant-numeric: tabular-nums
+    }
+
+    .count .u {
+      color: var(--slate)
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse
+    }
+
+    th {
+      text-align: left;
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--slate);
+      padding: 8px 10px;
+      border-bottom: 1.5px solid var(--line)
+    }
+
+    td {
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--line)
+    }
+
+    tr:last-child td {
+      border-bottom: 0
+    }
+
+    tr.pickable {
+      cursor: pointer
+    }
+
+    tr.pickable:hover td {
+      background: var(--bg)
+    }
+
+    tr.picked td {
+      background: var(--green-soft)
+    }
+
+    .bar {
+      height: 7px;
+      border-radius: 99px;
+      background: var(--line);
+      overflow: hidden;
+      max-width: 120px;
+      margin-top: 5px
+    }
+
+    .bar i {
+      display: block;
+      height: 100%
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 99px;
+      font-size: .76rem;
+      font-weight: 600
+    }
+
+    .tag.g {
+      background: var(--green-soft);
+      color: var(--green)
+    }
+
+    .tag.w {
+      background: var(--gold-soft);
+      color: #875C00
+    }
+
+    .tag.r {
+      background: var(--red-soft);
+      color: var(--red)
+    }
+
+    .tag.b {
+      background: var(--blue-soft);
+      color: var(--blue)
+    }
+
+    /* token */
+    .tokenbox {
+      background: var(--green);
+      color: #fff;
+      border-radius: var(--r);
+      padding: 22px;
+      text-align: center
+    }
+
+    .tokenbox .lbl {
+      opacity: .9
+    }
+
+    .tokenbox .n {
+      font-size: 4.6rem;
+      font-weight: 800;
+      line-height: 1;
+      margin: 4px 0
+    }
+
+    .tokenbox .code {
+      font-family: ui-monospace, Menlo, monospace;
+      letter-spacing: .2em;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, .3)
+    }
+
+    .kv {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 8px 18px;
+      font-size: .95rem
+    }
+
+    .kv dt {
+      color: var(--slate)
+    }
+
+    .kv dd {
+      margin: 0;
+      font-weight: 600
+    }
+
+    .queue {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 12px
+    }
+
+    .qn {
+      width: 40px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      display: grid;
+      place-items: center;
+      font-size: .85rem;
+      font-weight: 700;
+      color: var(--slate)
+    }
+
+    .qn.done {
+      background: var(--line);
+      color: var(--slate);
+      opacity: .6
+    }
+
+    .qn.now {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #291C00
+    }
+
+    .qn.me {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff
+    }
+
+    .bigstat {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px
+    }
+
+    @media(max-width:620px) {
+      .bigstat {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .bigstat div {
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center
+    }
+
+    .bigstat b {
+      display: block;
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums
+    }
+
+    .bigstat span {
+      font-size: .85rem;
+      color: var(--slate)
+    }
+
+    /* tracker */
+    .track {
+      list-style: none;
+      margin: 0;
+      padding: 0
+    }
+
+    .track li {
+      display: flex;
+      gap: 14px;
+      padding-bottom: 18px;
+      position: relative
+    }
+
+    .track li:before {
+      content: "";
+      position: absolute;
+      left: 15px;
+      top: 32px;
+      bottom: 0;
+      width: 2px;
+      background: var(--line)
+    }
+
+    .track li:last-child {
+      padding-bottom: 0
+    }
+
+    .track li:last-child:before {
+      display: none
+    }
+
+    .track li.done:before {
+      background: var(--green)
+    }
+
+    .pip {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      flex: none;
+      display: grid;
+      place-items: center;
+      background: var(--bg);
+      border: 2px solid var(--line);
+      font-weight: 700;
+      font-size: .9rem
+    }
+
+    .track li.done .pip {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff
+    }
+
+    .track li.now .pip {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #291C00
+    }
+
+    .track b {
+      display: block;
+      font-weight: 600
+    }
+
+    .track span {
+      font-size: .88rem;
+      color: var(--slate)
+    }
+
+    /* notifications */
+    .side {
+      position: sticky;
+      top: 84px;
+      align-self: start
+    }
+
+    .inbox {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: var(--r);
+      overflow: hidden
+    }
+
+    .inbox .top {
+      padding: 13px 16px;
+      border-bottom: 1.5px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .inbox .top b {
+      font-size: 1rem
+    }
+
+    .inbox .top .tag {
+      margin-left: auto
+    }
+
+    .inbox .list {
+      max-height: 62vh;
+      overflow: auto;
+      padding: 12px
+    }
+
+    .msg {
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 11px 13px;
+      margin-bottom: 10px;
+      border-left: 3px solid var(--green)
+    }
+
+    .msg .mt {
+      font-size: .72rem;
+      color: var(--slate);
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 3px
+    }
+
+    .msg pre {
+      margin: 0;
+      white-space: pre-wrap;
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: .78rem;
+      line-height: 1.55
+    }
+
+    .msg.new {
+      animation: pop .4s ease
+    }
+
+    @keyframes pop {
+      from {
+        opacity: 0;
+        transform: translateY(-6px)
+      }
+    }
+
+    .empty {
+      color: var(--slate);
+      font-size: .9rem;
+      text-align: center;
+      padding: 26px 10px
+    }
+
+    .note {
+      font-size: .88rem;
+      color: var(--slate)
+    }
+
+    .alertbox {
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold);
+      border-radius: var(--r);
+      padding: 14px;
+      margin-bottom: 16px
+    }
+
+    .okbox {
+      background: var(--green-soft);
+      border: 1.5px solid var(--green);
+      border-radius: var(--r);
+      padding: 14px;
+      margin-bottom: 16px
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 12px);
+      background: var(--ink);
+      color: var(--paper);
+      padding: 13px 20px;
+      border-radius: 10px;
+      opacity: 0;
+      transition: .25s;
+      z-index: 60;
+      pointer-events: none;
+      max-width: 92vw;
+      text-align: center
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0)
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      * {
+        transition: none !important;
+        animation: none !important
+      }
+    }
+
+    footer.site {
+      border-top: 1.5px solid var(--line);
+      background: var(--paper);
+      padding: 20px 0;
+      color: var(--slate);
+      font-size: .86rem
+    }
+
+    /* ===================== VOICE ASSISTANT ===================== */
+    .voice-fab {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 70;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #15723A 0%, #1a9e52 100%);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 24px -4px rgba(21, 114, 58, .55);
+      display: grid;
+      place-items: center;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .voice-fab:hover {
+      transform: scale(1.08);
+      box-shadow: 0 8px 30px -4px rgba(21, 114, 58, .7)
+    }
+
+    .voice-fab svg {
+      width: 28px;
+      height: 28px;
+      fill: currentColor
+    }
+
+    .voice-fab .pulse-ring {
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 2.5px solid #15723A;
+      opacity: 0;
+      animation: fabPulse 2s ease-out infinite;
+    }
+
+    .voice-fab .pulse-ring:nth-child(2) {
+      animation-delay: .6s
+    }
+
+    @keyframes fabPulse {
+      0% {
+        transform: scale(.9);
+        opacity: .7
+      }
+
+      100% {
+        transform: scale(1.5);
+        opacity: 0
+      }
+    }
+
+    .voice-panel {
+      position: fixed;
+      bottom: 104px;
+      right: 24px;
+      z-index: 75;
+      width: 400px;
+      max-width: calc(100vw - 32px);
+      max-height: 70vh;
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 20px 60px -12px rgba(0, 0, 0, .28);
+      display: flex;
+      flex-direction: column;
+      transform: translateY(16px) scale(.95);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform .28s cubic-bezier(.22, 1, .36, 1), opacity .22s;
+    }
+
+    .voice-panel.open {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+      pointer-events: auto
+    }
+
+    .vp-head {
+      padding: 16px 18px;
+      border-bottom: 1.5px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--green-soft) 0%, var(--paper) 100%);
+      border-radius: 18px 18px 0 0;
+    }
+
+    .vp-head .vp-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--green);
+      display: grid;
+      place-items: center;
+      flex: none
+    }
+
+    .vp-head .vp-icon svg {
+      width: 20px;
+      height: 20px;
+      fill: #fff
+    }
+
+    .vp-head .vp-info b {
+      display: block;
+      font-size: 1rem;
+      line-height: 1.15
+    }
+
+    .vp-head .vp-info span {
+      font-size: .76rem;
+      color: var(--slate)
+    }
+
+    .vp-close {
+      margin-left: auto;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      color: var(--slate);
+      font-size: 1.1rem
+    }
+
+    .vp-close:hover {
+      background: var(--red-soft);
+      color: var(--red);
+      border-color: var(--red)
+    }
+
+    .vp-chat {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 200px;
+      max-height: 45vh;
+    }
+
+    .vp-msg {
+      max-width: 88%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: .9rem;
+      line-height: 1.5;
+      word-break: break-word;
+      animation: msgIn .3s ease;
+    }
+
+    @keyframes msgIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px)
+      }
+    }
+
+    .vp-msg.user {
+      align-self: flex-end;
+      background: var(--green);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .vp-msg.ai {
+      align-self: flex-start;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-bottom-left-radius: 4px;
+    }
+
+    .vp-msg.ai .detected {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .vp-msg.ai .detected span {
+      font-size: .7rem;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .vp-msg.system {
+      align-self: center;
+      text-align: center;
+      font-size: .78rem;
+      color: var(--slate);
+      background: transparent;
+      padding: 4px 0;
+    }
+
+    .vp-typing {
+      align-self: flex-start;
+      display: flex;
+      gap: 5px;
+      padding: 12px 18px;
+      background: var(--bg);
+      border-radius: 14px;
+      border: 1px solid var(--line);
+    }
+
+    .vp-typing span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--slate);
+      animation: typDot .9s ease infinite
+    }
+
+    .vp-typing span:nth-child(2) {
+      animation-delay: .15s
+    }
+
+    .vp-typing span:nth-child(3) {
+      animation-delay: .3s
+    }
+
+    @keyframes typDot {
+
+      0%,
+      80%,
+      100% {
+        opacity: .3;
+        transform: translateY(0)
+      }
+
+      40% {
+        opacity: 1;
+        transform: translateY(-5px)
+      }
+    }
+
+    .vp-foot {
+      padding: 12px 14px;
+      border-top: 1.5px solid var(--line);
+      display: flex;
+      gap: 8px;
+      align-items: center
+    }
+
+    .vp-foot input {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      font-size: .9rem;
+    }
+
+    .vp-foot input:focus {
+      border-color: var(--green);
+      outline: none
+    }
+
+    .vp-send,
+    .vp-mic {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      transition: all .15s;
+      flex: none;
+    }
+
+    .vp-send:hover {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green)
+    }
+
+    .vp-send svg,
+    .vp-mic svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor
+    }
+
+    .vp-mic {
+      color: var(--slate)
+    }
+
+    .vp-mic:hover {
+      background: var(--red-soft);
+      color: var(--red);
+      border-color: var(--red)
+    }
+
+    .vp-mic.recording {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+      animation: micPulse 1s ease infinite;
+    }
+
+    @keyframes micPulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(179, 60, 16, .4)
+      }
+
+      50% {
+        box-shadow: 0 0 0 10px rgba(179, 60, 16, 0)
+      }
+    }
+
+    .vp-mic-label {
+      font-size: .72rem;
+      color: var(--red);
+      font-weight: 600;
+      text-align: center;
+      padding: 2px 0 0;
+      display: none;
+    }
+
+    .vp-mic.recording~.vp-mic-label {
+      display: block
+    }
+
+    .vp-quick {
+      padding: 0 14px 10px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .vp-quick button {
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-size: .76rem;
+      font-weight: 600;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      color: var(--slate);
+      cursor: pointer;
+      transition: all .15s;
+    }
+
+    .vp-quick button:hover {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: var(--green)
+    }
+
+    @media(max-width:500px) {
+      .voice-panel {
+        right: 8px;
+        bottom: 96px;
+        width: calc(100vw - 16px);
+        max-height: 75vh
+      }
+
+      .voice-fab {
+        bottom: 20px;
+        right: 16px;
+        width: 56px;
+        height: 56px
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site">
+    <div class="shell headbar">
+      <div class="logo">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="1" y="1" width="46" height="46" rx="12" fill="#15723A" />
+          <path d="M24 10v26" stroke="#E09A08" stroke-width="3" stroke-linecap="round" />
+          <path d="M24 16c-5-4-9-3-9-3s0 5 4 7 5-4 5-4zm0 0c5-4 9-3 9-3s0 5-4 7-5-4-5-4z" fill="#E09A08" />
+          <path d="M24 26c-5-4-9-3-9-3s0 5 4 7 5-4 5-4zm0 0c5-4 9-3 9-3s0 5-4 7-5-4-5-4z" fill="#F5C860" />
+          <circle cx="24" cy="38" r="3" fill="#fff" />
+        </svg>
+        <div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <b id="brand">Kharid Saathi</b>
+            <span class="db-badge"><span class="db-dot"></span> SQLite Live DB</span>
+          </div>
+          <span id="brandSub">Procurement slot booking &amp; queue system</span>
+        </div>
+      </div>
+
+      <div id="officerBadge"
+        style="display:none;align-items:center;gap:8px;background:var(--green-soft);border:1.5px solid var(--green);border-radius:999px;padding:6px 8px 6px 14px;font-size:.85rem">
+        <span>👮 <b id="officerNameTag">Amanpreet Kaur</b> <span class="note" id="officerIdTag">· PYL2026</span></span>
+        <button class="btn out" style="padding:5px 12px;font-size:.78rem;border-radius:999px" onclick="officerLogout()"
+          data-t="logout">Logout</button>
+      </div>
+
+      <div class="seg" role="group" aria-label="Role" id="roleSeg">
+        <button id="r-farmer" aria-pressed="true" onclick="setRole('farmer')" data-t="roleFarmer">Farmer</button>
+        <button id="r-officer" aria-pressed="false" onclick="setRole('officer')" data-t="roleOfficer">Mandi
+          Officer</button>
+      </div>
+      <div class="seg" role="group" aria-label="Language">
+        <button id="l-en" aria-pressed="true" onclick="setLang('en')">English</button>
+        <button id="l-hi" aria-pressed="false" onclick="setLang('hi')">हिंदी</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =============== OFFICER LOGIN GATE =============== -->
+  <div id="loginOverlay"
+    style="display:none;position:fixed;inset:0;background:rgba(10,16,11,.62);z-index:80;align-items:center;justify-content:center;padding:20px">
+    <div
+      style="background:var(--paper);border-radius:16px;max-width:400px;width:100%;padding:26px;box-shadow:0 20px 50px -20px rgba(0,0,0,.5)">
+      <div style="text-align:center;margin-bottom:16px">
+        <svg viewBox="0 0 48 48" width="44" height="44" style="margin:0 auto 8px;display:block" aria-hidden="true">
+          <rect x="1" y="1" width="46" height="46" rx="12" fill="#15723A" />
+          <path
+            d="M24 13a7 7 0 0 1 7 7v3h1a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H16a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h1v-3a7 7 0 0 1 7-7zm0 3a4 4 0 0 0-4 4v3h8v-3a4 4 0 0 0-4-4z"
+            fill="#fff" />
+        </svg>
+        <h2 style="font-size:1.3rem;font-weight:800" data-t="loginH">Mandi Officer Login</h2>
+        <p class="note" data-t="loginS">This area is restricted. Only officers with a government-issued ID can enter.
+        </p>
+      </div>
+
+      <label data-t="loginId">Officer ID</label>
+      <input id="li-id" placeholder="e.g. PYL2026" style="margin-bottom:12px"
+        onkeydown="if(event.key==='Enter')officerLogin()">
+      <label data-t="loginPw">Password</label>
+      <input id="li-pw" type="password" placeholder="••••••••" style="margin-bottom:8px"
+        onkeydown="if(event.key==='Enter')officerLogin()">
+      <p class="note" id="loginErr" style="color:var(--red);display:none;margin-bottom:8px" data-t="loginErr">Incorrect
+        ID or password. Please try again.</p>
+
+      <button class="btn green block" onclick="officerLogin()" data-t="btnLogin">Login</button>
+      <button class="btn out block" onclick="closeLogin()" data-t="loginCancel" style="margin-top:8px">Cancel</button>
+
+      <div class="card" style="margin-top:16px;padding:12px 14px;background:var(--gold-soft);border-color:var(--gold)">
+        <p class="note" style="margin:0" data-t="loginIssued">Officer ID and password are issued by the Department of
+          Consumer Affairs — contact your district food office if you don't have one.</p>
+      </div>
+      <div class="card" style="margin-top:10px;padding:12px 14px">
+        <p class="note" style="margin:0" data-t="loginDemo">Prototype demo login — ID: <b>PYL2026</b> · Password:
+          <b>mandi123</b>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="stepbar" id="stepbar">
+    <div class="shell">
+      <div class="row">
+        <button onclick="go(1)" aria-current="page"><span class="n">1</span><span class="tx"><b
+              data-t="s1">Register</b><span data-t="s1s">One time only</span></span></button>
+        <button onclick="go(2)"><span class="n">2</span><span class="tx"><b data-t="s2">Book a slot</b><span
+              data-t="s2s">Crop, quantity, centre</span></span></button>
+        <button onclick="go(3)"><span class="n">3</span><span class="tx"><b data-t="s3">My token</b><span
+              data-t="s3s">Gate pass</span></span></button>
+        <button onclick="go(4)"><span class="n">4</span><span class="tx"><b data-t="s4">Live queue</b><span
+              data-t="s4s">Who is being weighed</span></span></button>
+        <button onclick="go(5)"><span class="n">5</span><span class="tx"><b data-t="s5">Payment</b><span
+              data-t="s5s">Track your money</span></span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="shell main">
+    <div>
+
+      <!-- =============== 1. REGISTER =============== -->
+      <section class="page on" id="p1">
+        <h1 class="ptitle" data-t="p1t">Step 1 — Farmer registration</h1>
+        <p class="psub" data-t="p1s">Fill this once. After registering you can book a slot in any procurement centre of
+          your district. All details are verified against your land record.</p>
+
+        <div class="card">
+          <h3 data-t="yourDetails">Your details</h3>
+          <p class="hint" data-t="yourDetailsH">Fields marked with * are required.</p>
+          <div class="fields">
+            <div><label data-t="fName">Full name *</label><input id="f-name" value="Gurpreet Singh"></div>
+            <div><label data-t="fMobile">Mobile number *</label><input id="f-mobile" value="9876543210"></div>
+            <div><label data-t="fVillage">Village *</label><input id="f-village" value="Dhandari Kalan"></div>
+            <div><label data-t="fDistrict">District *</label>
+              <select id="f-district">
+                <option>Ludhiana</option>
+                <option>Patiala</option>
+                <option>Sangrur</option>
+                <option>Bathinda</option>
+              </select>
+            </div>
+            <div><label data-t="fLand">Land record number *</label><input id="f-land" value="PB/LDH/2026/4207"></div>
+            <div><label data-t="fArea">Land area (acres) *</label><input id="f-area" value="8"></div>
+            <div><label data-t="fBank">Bank account for payment *</label><input id="f-bank" value="SBI ••••4471"></div>
+            <div><label data-t="fLang">Language for SMS</label>
+              <select id="f-smslang">
+                <option>English</option>
+                <option>हिंदी</option>
+              </select>
+            </div>
+          </div>
+          <div class="btnrow" style="margin-top:18px">
+            <button class="btn green" onclick="registerFarmer()" data-t="btnRegister">Register me</button>
+            <button class="btn out" onclick="toast(t('otpToast'))" data-t="btnOtp">Verify by OTP instead</button>
+          </div>
+        </div>
+
+        <div class="okbox" id="regDone" style="display:none">
+          <b data-t="regOk">Registration complete.</b>
+          <p class="note" id="regOkLine">Farmer ID FID-4207 saved in database. A confirmation SMS has been recorded.</p>
+          <button class="btn green" style="margin-top:10px" onclick="go(2)" data-t="goBook">Go to slot booking</button>
+        </div>
+      </section>
+
+      <!-- =============== 2. BOOK =============== -->
+      <section class="page" id="p2">
+        <h1 class="ptitle" data-t="p2t">Step 2 — Book a slot</h1>
+        <p class="psub" data-t="p2s">Choose your crop and quantity, then pick a centre. The waiting time shown next to
+          each centre is live — it is calculated from the trolleys standing inside that yard right now.</p>
+
+        <div class="card" style="border-color:var(--blue);background:var(--blue-soft)">
+          <h3 data-t="rateCardH">Today's rate at this centre</h3>
+          <p class="hint" data-t="rateCardHs" style="color:var(--slate)">Set by the mandi officer this morning. It is
+            used to work out your payment.</p>
+          <div class="ratestrip" id="rateStrip"></div>
+          <p class="note" style="margin-top:8px" id="rateSetLine">Last updated: today, 9:15 am</p>
+        </div>
+
+        <div class="card">
+          <h3 data-t="q1">1. Which crop are you selling?</h3>
+          <div class="tiles" id="cropTiles">
+            <button class="tile" aria-pressed="true" onclick="pickCrop(this,'wheat')"><em>🌾</em><span
+                data-t="wheat">Wheat</span><small id="rt-wheat"></small></button>
+            <button class="tile" aria-pressed="false" onclick="pickCrop(this,'paddy')"><em>🌱</em><span
+                data-t="paddy">Paddy</span><small id="rt-paddy"></small></button>
+            <button class="tile" aria-pressed="false" onclick="pickCrop(this,'maize')"><em>🌽</em><span
+                data-t="maize">Maize</span><small id="rt-maize"></small></button>
+            <button class="tile" aria-pressed="false" onclick="pickCrop(this,'cotton')"><em>☁️</em><span
+                data-t="cotton">Cotton</span><small id="rt-cotton"></small></button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 data-t="q2">2. How much are you bringing?</h3>
+          <p class="hint" data-t="q2h">Count in trolleys. One trolley is taken as 25 quintals.</p>
+          <div class="count">
+            <button onclick="bump(-1)" aria-label="less">−</button>
+            <span class="v" id="qty">3</span>
+            <span class="u"><b id="qtyU" data-t="trolleys">trolleys</b><br><span class="note" id="qtlLine">= 75
+                quintals</span></span>
+            <button onclick="bump(1)" aria-label="more">+</button>
+          </div>
+          <p class="note" style="margin-top:8px" id="estLine">Estimated payment at today's rate: ₹1,81,875</p>
+        </div>
+
+        <div class="card">
+          <h3 data-t="q3">3. Choose a centre</h3>
+          <p class="hint" data-t="q3h">Click a row to select it. Green means the queue is short right now.</p>
+          <table>
+            <thead>
+              <tr>
+                <th data-t="thCentre">Centre</th>
+                <th data-t="thDist">Distance</th>
+                <th data-t="thYard">Trolleys waiting</th>
+                <th data-t="thWait">Waiting time</th>
+                <th data-t="thDate">Next date</th>
+              </tr>
+            </thead>
+            <tbody id="centreRows"></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3 data-t="q4">4. Confirm</h3>
+          <dl class="kv" id="summary"></dl>
+          <button class="btn green block" style="margin-top:16px" onclick="bookSlot()" data-t="btnBook">Confirm booking
+            and get token</button>
+        </div>
+      </section>
+
+      <!-- =============== 3. TOKEN =============== -->
+      <section class="page" id="p3">
+        <h1 class="ptitle" data-t="p3t">Step 3 — My token</h1>
+        <p class="psub" data-t="p3s">This is your gate pass. Show this screen or the SMS at the centre gate. It also
+          works without internet.</p>
+
+        <div id="noToken" class="alertbox">
+          <b data-t="noTokenT">No booking yet.</b>
+          <p class="note" data-t="noTokenS">Book a slot first and your token will appear here.</p>
+          <button class="btn gold" style="margin-top:10px" onclick="go(2)" data-t="goBook2">Book a slot</button>
+        </div>
+
+        <div id="hasToken" style="display:none">
+          <div class="card" style="padding:0;overflow:hidden">
+            <div class="tokenbox">
+              <p class="lbl" data-t="tokenNo">Your token number</p>
+              <p class="n" id="tokenN">T-42</p>
+              <p id="tokenLine">Wheat · 3 trolleys · Payal Centre</p>
+              <p class="code" id="gateCodeLine">GATE CODE PB-PYL-4207</p>
+            </div>
+            <div style="padding:18px">
+              <dl class="kv" id="tokenKv"></dl>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 data-t="whenLeave">When should I leave home?</h3>
+            <p class="hint" data-t="whenLeaveH">This updates by itself as the queue moves in the database. You do not
+              need to reach at a fixed time.</p>
+            <div class="bigstat">
+              <div><b id="leaveTime">11:20</b><span data-t="leaveHome">Leave home at</span></div>
+              <div><b id="aheadN">18</b><span data-t="ahead">Trolleys ahead of you</span></div>
+              <div><b id="rateN">9</b><span data-t="rate">Weighed per hour</span></div>
+            </div>
+            <p class="note" style="margin-top:12px" id="leaveNote">Travel time 40 minutes. Real-time updates saved to
+              database.</p>
+          </div>
+
+          <div class="card">
+            <h3 data-t="changed">Plans changed?</h3>
+            <p class="hint" data-t="changedH">Cancel and your turn goes to the next farmer. You keep the first turn
+              tomorrow morning.</p>
+            <div class="btnrow">
+              <button class="btn red" onclick="cancelToken()" data-t="btnCancel">Cancel my token</button>
+              <button class="btn out" onclick="go(4)" data-t="btnQueue">See live queue</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============== 4. QUEUE =============== -->
+      <section class="page" id="p4">
+        <h1 class="ptitle" data-t="p4t">Step 4 — Live queue</h1>
+        <p class="psub" data-t="p4s">This is the real queue at the centre stored in SQLite. The yellow box is the token
+          being weighed right now. Your token is green.</p>
+
+        <div class="card">
+          <h3 id="qCentre">Payal Procurement Centre — Gate 1</h3>
+          <p class="hint" data-t="qUpdated">Updated in real-time from the weighbridge database.</p>
+          <div class="bigstat">
+            <div><b id="servingN">40</b><span data-t="nowWeigh">Being weighed now</span></div>
+            <div><b id="myPos">18</b><span data-t="ahead">Trolleys ahead of you</span></div>
+            <div><b id="etaN">2h 00m</b><span data-t="eta">Your turn in about</span></div>
+          </div>
+          <div class="queue" id="queueRow"></div>
+          <p class="note" style="margin-top:12px" data-t="qLegend">Grey = done · Yellow = being weighed · Green = you ·
+            White = waiting</p>
+        </div>
+
+        <div class="card">
+          <h3 data-t="otherCentres">Waiting time at other centres</h3>
+          <p class="hint" data-t="otherCentresH">If another centre is much faster today, you can switch your token.</p>
+          <table>
+            <thead>
+              <tr>
+                <th data-t="thCentre">Centre</th>
+                <th data-t="thYard">Trolleys waiting</th>
+                <th data-t="thWait">Waiting time</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="otherRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- =============== 5. PAYMENT =============== -->
+      <section class="page" id="p5">
+        <h1 class="ptitle" data-t="p5t">Step 5 — Procurement &amp; payment status</h1>
+        <p class="psub" data-t="p5s">Every stage from gate entry to money in your bank, with the 72-hour legal payment
+          deadline counting down.</p>
+
+        <div class="card">
+          <h3 data-t="progress">Progress of your sale</h3>
+          <p class="hint" id="saleRef">Token T-42 · Payal Centre · 12 April 2026</p>
+          <ul class="track">
+            <li class="done"><span class="pip">✓</span><span><b data-t="t1">Slot booked</b><span>11 Apr, 9:40
+                  am</span></span></li>
+            <li class="done"><span class="pip">✓</span><span><b data-t="t2">Entered the gate</b><span>12 Apr, 11:58
+                  am</span></span></li>
+            <li class="done"><span class="pip">✓</span><span><b data-t="t3">Weighed — 74.6 quintals</b><span
+                  data-t="t3s">Moisture 11.2% · accepted</span></span></li>
+            <li class="now"><span class="pip">●</span><span><b data-t="t4">J-Form issued</b><span>12 Apr, 3:20 pm ·
+                  JF/PB/2026/88421</span></span></li>
+            <li><span class="pip">₹</span><span><b data-t="t5">Money credited to bank</b><span data-t="t5s">Due by 15
+                  Apr, 3:20 pm</span></span></li>
+          </ul>
+        </div>
+
+        <div class="card" style="border-color:var(--green);background:var(--green-soft)">
+          <h3 data-t="amount">Amount payable to you</h3>
+          <p style="font-size:2.6rem;font-weight:800;line-height:1.1" id="payAmt">₹1,72,752</p>
+          <p class="note" id="msLine">74.6 quintals × ₹2,315 MSP · to SBI ••••4471</p>
+          <div class="bar" style="max-width:100%;background:#fff;margin-top:14px"><i
+              style="width:42%;background:var(--green)"></i></div>
+          <p class="note" style="margin-top:6px" id="cdLine">42 of 72 hours left before the legal deadline</p>
+        </div>
+
+        <div class="card">
+          <h3 data-t="lateH">If payment is late</h3>
+          <p class="hint" data-t="lateS">If the 72 hours pass without payment, a complaint is filed automatically with
+            the District Food Officer and you get the complaint number by SMS. You do not have to visit any office.</p>
+          <div class="btnrow">
+            <button class="btn out" onclick="toast(t('jformToast'))" data-t="btnJform">Download J-Form (PDF)</button>
+            <button class="btn out" onclick="toast(t('complaintToast'))" data-t="btnComplaint">Raise a
+              complaint</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============== OFFICER =============== -->
+      <section class="page" id="p6">
+        <h1 class="ptitle" data-t="p6t">Mandi officer screen — Payal Centre, Gate 1</h1>
+        <p class="psub" data-t="p6s">Everything the officer does here updates the farmer's screens instantly and writes
+          to SQLite database. Switch back to "Farmer" above at any time to see it live.</p>
+
+        <div class="seg" role="group" aria-label="Officer section" style="margin-bottom:18px">
+          <button id="ot-ov" aria-pressed="true" onclick="setOfficerTab('ov')" data-t="tabOverview">Overview</button>
+          <button id="ot-rt" aria-pressed="false" onclick="setOfficerTab('rt')" data-t="tabRates">Today's Rates</button>
+          <button id="ot-qu" aria-pressed="false" onclick="setOfficerTab('qu')" data-t="tabQueue">Queue Control</button>
+          <button id="ot-fl" aria-pressed="false" onclick="setOfficerTab('fl')" data-t="tabFarmers">All Farmers</button>
+        </div>
+
+        <!-- ---- OVERVIEW ---- -->
+        <div class="otab" id="ot-panel-ov">
+          <div class="card">
+            <h3 data-t="ovH">Today's work at this centre</h3>
+            <p class="hint" data-t="ovHs">Live numbers from SQLite: tokens done, in yard, and remaining today.</p>
+            <div class="bigstat4">
+              <div class="stat-total"><b id="ovTotal">60</b><span data-t="ovTotal">Total tokens today</span></div>
+              <div class="stat-done"><b id="ovDone">39</b><span data-t="ovDone">Completed (weighed)</span></div>
+              <div class="stat-yard"><b id="ovYard">12</b><span data-t="ovYard">Currently in the mandi</span></div>
+              <div class="stat-left"><b id="ovLeft">21</b><span data-t="ovLeft">Remaining (not weighed)</span></div>
+            </div>
+            <div class="progress2" style="margin-top:16px">
+              <div class="bar" style="height:16px;max-width:100%"><i id="ovBar"
+                  style="width:65%;background:var(--green)"></i></div>
+              <p class="note" style="margin-top:6px" id="ovBarLabel">39 of 60 tokens completed today (65%)</p>
+            </div>
+          </div>
+          <div class="card">
+            <h3 data-t="ovNow">Right now</h3>
+            <div class="bigstat">
+              <div><b id="ovServing">40</b><span data-t="nowWeigh">Being weighed now</span></div>
+              <div><b id="ovRate">9</b><span data-t="statRate">Trolleys per hour</span></div>
+              <div><b id="ovNotArrived">9</b><span data-t="ovNotArrived">Have not left home yet</span></div>
+            </div>
+          </div>
+
+          <!-- Live Bookings Roster: Who & How many persons have booked -->
+          <div class="card" style="border-left:4px solid var(--blue)">
+            <div
+              style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+              <div>
+                <h3 data-t="bkRosterH">Farmer Slot Bookings Intake</h3>
+                <p class="hint" data-t="bkRosterHs" style="margin:0">Live count and details of all farmers who have
+                  booked procurement slots today.</p>
+              </div>
+              <span class="tag b" id="bkBadge" style="font-size:.85rem;padding:5px 12px;font-weight:700">12 Farmers
+                Booked</span>
+            </div>
+            <div class="bigstat" style="margin:12px 0 16px">
+              <div style="background:var(--blue-soft)"><b id="bkCount">12</b><span data-t="statFarmersBooked">Total
+                  Farmers Booked</span></div>
+              <div style="background:var(--green-soft)"><b id="bkTrolleys">28</b><span
+                  data-t="statTrolleysBooked">Trolleys Booked</span></div>
+              <div style="background:var(--gold-soft)"><b id="bkQuintals">700 qtl</b><span
+                  data-t="statQuintalsBooked">Total Quantity Booked</span></div>
+            </div>
+            <div style="overflow-x:auto">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-t="thToken">Token</th>
+                    <th data-t="thFarmer">Farmer Name</th>
+                    <th>Mobile</th>
+                    <th data-t="thCropCol">Crop</th>
+                    <th data-t="trolleys">Trolleys</th>
+                    <th>Quintals</th>
+                    <th data-t="thCentre">Centre</th>
+                    <th data-t="thStatus">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="bookedRosterRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ---- RATES ---- -->
+        <div class="otab" id="ot-panel-rt" style="display:none">
+          <div class="card">
+            <h3 data-t="rtH">Set today's procurement rate</h3>
+            <p class="hint" data-t="rtHs">This updates the SQLite database directly. Every farmer screen and SMS log
+              reflects it immediately.</p>
+
+            <p class="hint" style="margin-bottom:8px" data-t="rtPickCentre">Choose the centre you want to set a rate
+              for:</p>
+            <div class="seg" id="rateCentreSeg" role="group" aria-label="Centre"
+              style="margin-bottom:16px;flex-wrap:wrap"></div>
+
+            <table>
+              <thead>
+                <tr>
+                  <th data-t="thCrop">Crop</th>
+                  <th data-t="thRate">Rate (₹ per quintal)</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="rateRows"></tbody>
+            </table>
+            <div class="btnrow" style="margin-top:14px">
+              <button class="btn green" onclick="updateRatesBackend()" data-t="btnUpdateRate">Update rates &amp; notify
+                farmers</button>
+            </div>
+            <p class="note" style="margin-top:10px" id="rateUpdated">Last updated: today, 9:15 am</p>
+          </div>
+
+          <div class="card">
+            <h3 data-t="rtAllH">All centres at a glance</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th data-t="thCentre">Centre</th>
+                  <th data-t="wheat">Wheat</th>
+                  <th data-t="paddy">Paddy</th>
+                  <th data-t="maize">Maize</th>
+                  <th data-t="cotton">Cotton</th>
+                </tr>
+              </thead>
+              <tbody id="rateOverviewRows"></tbody>
+            </table>
+            <p class="note" style="margin-top:8px" data-t="rtAllHs">₹ per quintal. Stored in SQLite database.</p>
+          </div>
+        </div>
+
+        <!-- ---- QUEUE CONTROL ---- -->
+        <div class="otab" id="ot-panel-qu" style="display:none">
+          <div class="card">
+            <h3 data-t="nowWeigh2">Being weighed now</h3>
+            <div class="tokenbox" style="background:var(--ink)">
+              <p class="n" id="servingN2">40</p>
+              <p id="servingName">Baldev Singh · 2 trolleys · wheat</p>
+            </div>
+            <div class="btnrow" style="margin-top:16px">
+              <button class="btn gold" onclick="officerCallNext()" data-t="btnNext">Call next token</button>
+              <button class="btn out" onclick="officerNoShow()" data-t="btnNoShow">Mark no-show</button>
+              <button class="btn out" onclick="officerToggleDelay()" data-t="btnSlow">Report weighbridge
+                problem</button>
+            </div>
+            <p class="note" style="margin-top:12px" data-t="officerNote">A weighbridge problem updates the database,
+              increases waiting time, and sends SMS notifications to hold at home.</p>
+          </div>
+          <div class="card">
+            <h3 data-t="todayStats">Today at this centre</h3>
+            <div class="bigstat">
+              <div><b id="statDone">39</b><span data-t="statDoneL">Trolleys weighed</span></div>
+              <div><b id="statWait">18</b><span data-t="statWaitL">Waiting in yard</span></div>
+              <div><b id="statRate">9</b><span data-t="statRateL">Per hour</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ---- ALL FARMERS ---- -->
+        <div class="otab" id="ot-panel-fl" style="display:none">
+          <div class="card">
+            <h3 data-t="flH">Full farmer list — today</h3>
+            <div class="seg" role="group" aria-label="Filter" style="margin-bottom:14px">
+              <button class="fbtn" aria-pressed="true" onclick="filterFarmers('all',this)" data-t="fAll">All</button>
+              <button class="fbtn" aria-pressed="false" onclick="filterFarmers('done',this)"
+                data-t="fDone">Done</button>
+              <button class="fbtn" aria-pressed="false" onclick="filterFarmers('yard',this)" data-t="fYard">In
+                mandi</button>
+              <button class="fbtn" aria-pressed="false" onclick="filterFarmers('home',this)" data-t="fHome">Not
+                arrived</button>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th data-t="thToken">Token</th>
+                  <th data-t="thFarmer">Farmer</th>
+                  <th data-t="thCropCol">Crop</th>
+                  <th data-t="trolleys">Trolleys</th>
+                  <th data-t="thStatus">Status</th>
+                </tr>
+              </thead>
+              <tbody id="officerRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- =============== NOTIFICATION PANEL =============== -->
+    <aside class="side">
+      <div class="inbox">
+        <div class="top">
+          <b data-t="inboxT">SMS notifications</b>
+          <span class="tag b" id="msgCount">0</span>
+        </div>
+        <div class="list" id="inbox">
+          <p class="empty" data-t="inboxEmpty">Messages recorded in SQLite database will appear here.</p>
+        </div>
+      </div>
+      <p class="note" style="margin-top:10px" data-t="inboxNote">Every message shown here is also saved to the database
+        SMS log, ensuring keypad phone farmers receive SMS notifications.</p>
+
+      <div class="card" style="margin-top:16px;background:var(--paper);border:1.5px dashed var(--line);padding:14px">
+        <b style="display:block;font-size:.85rem;margin-bottom:4px">🛠️ Judge Demo Quick Tool</b>
+        <p class="note" style="font-size:.78rem;margin-bottom:10px">Reset the SQLite database back to the clean initial
+          demo state.</p>
+        <button class="btn out block" style="padding:7px 10px;font-size:.8rem" onclick="resetDemoData()">🔄 Reset Demo
+          Data</button>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="site">
+    <div class="shell" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:gap">
+      <div>
+        <b>Kharid Saathi</b> — Prototype &amp; SQLite Backend for Smart India Hackathon 2026 · Problem Statement 26032 ·
+        Department of Consumer Affairs.
+      </div>
+      <div>
+        <button class="btn out" style="padding:4px 10px;font-size:.78rem" onclick="resetDemoData()">Reset
+          Database</button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- =============== VOICE ASSISTANT =============== -->
+  <button class="voice-fab" id="voiceFab" onclick="toggleVoicePanel()" aria-label="Voice Assistant">
+    <span class="pulse-ring"></span>
+    <span class="pulse-ring"></span>
+    <svg viewBox="0 0 24 24">
+      <path
+        d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm-1-9c0-.55.45-1 1-1s1 .45 1 1v6c0 .55-.45 1-1 1s-1-.45-1-1V5zm6 6c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z" />
+    </svg>
+  </button>
+
+  <div class="voice-panel" id="voicePanel">
+    <div class="vp-head">
+      <div class="vp-icon">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15a.998.998 0 0 0-.98-.85c-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V21c0 .55.45 1 1 1s1-.45 1-1v-3.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z" />
+        </svg>
+      </div>
+      <div class="vp-info">
+        <b id="vpTitle">🌾 Kharid Saathi AI</b>
+        <span id="vpSubtitle">Mandi prices · Weather · Ask anything</span>
+      </div>
+      <button class="vp-close" onclick="toggleVoicePanel()" aria-label="Close">✕</button>
+    </div>
+
+    <div class="vp-chat" id="vpChat">
+      <div class="vp-msg system" id="vpWelcome">Ask about mandi prices or weather in English, Hinglish, or
+        Tamil-English. Try: "Khanna mein wheat ka bhav kya hai?"</div>
+    </div>
+
+    <div class="vp-quick" id="vpQuick">
+      <button onclick="voiceQuickQ('Wheat price in Payal mandi?')">🌾 Wheat price</button>
+      <button onclick="voiceQuickQ('Khanna mein paddy ka bhav?')">🌱 Paddy bhav</button>
+      <button onclick="voiceQuickQ('Payal ka mausam kaisa hai?')">🌤️ Mausam</button>
+      <button onclick="voiceQuickQ('Thanjavur la paddy vilai?')">🌾 Tamil price</button>
+    </div>
+
+    <div class="vp-foot">
+      <input type="text" id="vpInput" placeholder="Type or hold mic to speak…"
+        onkeydown="if(event.key==='Enter')sendVoiceText()">
+      <button class="vp-send" onclick="sendVoiceText()" aria-label="Send">
+        <svg viewBox="0 0 24 24">
+          <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+        </svg>
+      </button>
+      <button class="vp-mic" id="vpMicBtn" aria-label="Hold to record">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm-1-9c0-.55.45-1 1-1s1 .45 1 1v6c0 .55-.45 1-1 1s-1-.45-1-1V5zm6 6c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /* ===================== TEXT DICTIONARY ===================== */
+    const T = {
+      en: {
+        brandSub: "Procurement slot booking & queue system", roleFarmer: "Farmer", roleOfficer: "Mandi Officer",
+        s1: "Register", s1s: "One time only", s2: "Book a slot", s2s: "Crop, quantity, centre",
+        s3: "My token", s3s: "Gate pass", s4: "Live queue", s4s: "Who is being weighed", s5: "Payment", s5s: "Track your money",
+        p1t: "Step 1 — Farmer registration",
+        p1s: "Fill this once. After registering you can book a slot in any procurement centre of your district. All details are verified against your land record.",
+        yourDetails: "Your details", yourDetailsH: "Fields marked with * are required.",
+        fName: "Full name *", fMobile: "Mobile number *", fVillage: "Village *", fDistrict: "District *",
+        fLand: "Land record number *", fArea: "Land area (acres) *", fBank: "Bank account for payment *", fLang: "Language for SMS",
+        btnRegister: "Register me", btnOtp: "Verify by OTP instead", regOk: "Registration complete.", goBook: "Go to slot booking",
+        p2t: "Step 2 — Book a slot",
+        p2s: "Choose your crop and quantity, then pick a centre. The waiting time shown next to each centre is live — it is calculated from the trolleys standing inside that yard right now.",
+        q1: "1. Which crop are you selling?", wheat: "Wheat", paddy: "Paddy", maize: "Maize", cotton: "Cotton",
+        q2: "2. How much are you bringing?", q2h: "Count in trolleys. One trolley is taken as 25 quintals.", trolleys: "trolleys",
+        q3: "3. Choose a centre", q3h: "Click a row to select it. Green means the queue is short right now.",
+        thCentre: "Centre", thDist: "Distance", thYard: "Trolleys waiting", thWait: "Waiting time", thDate: "Next date",
+        q4: "4. Confirm", btnBook: "Confirm booking and get token",
+        p3t: "Step 3 — My token", p3s: "This is your gate pass. Show this screen or the SMS at the centre gate. It also works without internet.",
+        noTokenT: "No booking yet.", noTokenS: "Book a slot first and your token will appear here.", goBook2: "Book a slot",
+        tokenNo: "Your token number", whenLeave: "When should I leave home?",
+        whenLeaveH: "This updates by itself as the queue moves in the database. You do not need to reach at a fixed time.",
+        leaveHome: "Leave home at", ahead: "Trolleys ahead of you", rate: "Weighed per hour",
+        changed: "Plans changed?", changedH: "Cancel and your turn goes to the next farmer. You keep the first turn tomorrow morning.",
+        btnCancel: "Cancel my token", btnQueue: "See live queue",
+        p4t: "Step 4 — Live queue", p4s: "This is the real queue at the centre stored in SQLite. The yellow box is the token being weighed right now. Your token is green.",
+        qUpdated: "Updated in real-time from the weighbridge database.", nowWeigh: "Being weighed now", eta: "Your turn in about",
+        qLegend: "Grey = done · Yellow = being weighed · Green = you · White = waiting",
+        otherCentres: "Waiting time at other centres", otherCentresH: "If another centre is much faster today, you can switch your token.",
+        p5t: "Step 5 — Procurement & payment status",
+        p5s: "Every stage from gate entry to money in your bank, with the 72-hour legal payment deadline counting down.",
+        progress: "Progress of your sale", t1: "Slot booked", t2: "Entered the gate", t3: "Weighed — 74.6 quintals",
+        t3s: "Moisture 11.2% · accepted", t4: "J-Form issued", t5: "Money credited to bank", t5s: "Due by 15 Apr, 3:20 pm",
+        amount: "Amount payable to you", lateH: "If payment is late",
+        lateS: "If the 72 hours pass without payment, a complaint is filed automatically with the District Food Officer and you get the complaint number by SMS. You do not have to visit any office.",
+        btnJform: "Download J-Form (PDF)", btnComplaint: "Raise a complaint",
+        p6t: "Mandi officer screen — Payal Centre, Gate 1",
+        p6s: "Everything the officer does here updates the farmer's screens instantly and writes to SQLite database. Switch back to 'Farmer' above at any time to see it live.",
+        nowWeigh2: "Being weighed now", btnNext: "Call next token", btnNoShow: "Mark no-show", btnSlow: "Report weighbridge problem",
+        officerNote: "A weighbridge problem updates the database, increases waiting time, and sends SMS notifications to hold at home.",
+        todayList: "Today's token list", thToken: "Token", thFarmer: "Farmer", thStatus: "Status",
+        todayStats: "Today at this centre", statDone: "Trolleys weighed", statWait: "Waiting in yard", statRate: "Per hour",
+        inboxT: "SMS notifications", inboxEmpty: "Messages recorded in SQLite database will appear here.",
+        inboxNote: "Every message shown here is also saved to the database SMS log, ensuring keypad phone farmers receive SMS notifications.",
+        tabOverview: "Overview", tabRates: "Today's Rates", tabQueue: "Queue Control", tabFarmers: "All Farmers",
+        ovH: "Today's work at this centre", ovHs: "Live numbers from SQLite: tokens done, in yard, and remaining today.",
+        ovTotal: "Total tokens today", ovDone: "Completed (weighed)", ovYard: "Currently in the mandi", ovLeft: "Remaining (not weighed)",
+        ovNow: "Right now", ovNotArrived: "Have not left home yet",
+        rtH: "Set today's procurement rate", rtHs: "This updates the SQLite database directly. Every farmer screen and SMS log reflects it immediately.",
+        thCrop: "Crop", thRate: "Rate (₹ per quintal)", btnUpdateRate: "Update rates & notify farmers",
+        flH: "Full farmer list — today", fAll: "All", fDone: "Done", fYard: "In mandi", fHome: "Not arrived",
+        thCropCol: "Crop", statDoneL: "Trolleys weighed", statWaitL: "Waiting in yard", statRateL: "Per hour",
+        rateCardH: "Today's rate at this centre", rateCardHs: "Set by the mandi officer this morning. It is used to work out your payment.",
+        logout: "Logout", loginH: "Mandi Officer Login", loginS: "This area is restricted. Only officers with a government-issued ID can enter.",
+        loginId: "Officer ID", loginPw: "Password", loginErr: "Incorrect ID or password. Please try again.",
+        btnLogin: "Login", loginCancel: "Cancel",
+        loginIssued: "Officer ID and password are issued by the Department of Consumer Affairs — contact your district food office if you don't have one.",
+        loginDemo: "Prototype demo login — ID: PYL2026 · Password: mandi123",
+        loginOk: "Logged in successfully.", logoutMsg: "Logged out of the officer screen.",
+        rtPickCentre: "Choose the centre you want to set a rate for:",
+        rtAllH: "All centres at a glance", rtAllHs: "₹ per quintal. Stored in SQLite database.",
+        qtl: n => `= ${n * 25} quintals`,
+        regOkLine: m => `Farmer ID FID-4207 saved in database. A confirmation SMS has been recorded.`,
+        sumCrop: "Crop", sumQty: "Quantity", sumCentre: "Centre", sumDate: "Date", sumWait: "Expected wait",
+        kvCentre: "Centre", kvDate: "Date", kvCrop: "Crop", kvQty: "Quantity", kvFarmer: "Farmer", kvStatus: "Status",
+        statusBooked: "Booked — not yet left home",
+        leaveNote: "Travel time 40 minutes. Real-time updates saved to database.",
+        leaveNoteSlow: "Weighing is slow right now. Stay at home — we will message you when to start.",
+        pickFirst: "Please choose a centre first.",
+        booked: "Booking confirmed and saved to database.",
+        cancelled: "Token cancelled in database.",
+        otpToast: "OTP sent to 9876543210.",
+        jformToast: "J-Form JF/PB/2026/88421 downloaded.",
+        complaintToast: "Complaint GRV-2026-1187 registered with the District Food Officer.",
+        switched: "Token moved to the new centre in database.",
+        noShowToast: "Token marked no-show in database.",
+        slowToast: "Weighbridge problem recorded in database.",
+        waitU: "wait", tomorrow: "Tomorrow", switchBtn: "Switch here",
+        stDone: "Weighed", stNow: "Weighing", stGate: "At gate", stLeft: "Left home", stHome: "Still at home",
+        bkRosterH: "Farmer Slot Bookings Intake",
+        bkRosterHs: "Live count and details of all farmers who have booked procurement slots today.",
+        statFarmersBooked: "Total Farmers Booked",
+        statTrolleysBooked: "Trolleys Booked",
+        statQuintalsBooked: "Total Quantity Booked"
+      },
+      hi: {
+        brandSub: "खरीद स्लॉट बुकिंग और कतार प्रणाली", roleFarmer: "किसान", roleOfficer: "मंडी अधिकारी",
+        s1: "पंजीकरण", s1s: "केवल एक बार", s2: "स्लॉट बुक करें", s2s: "फसल, मात्रा, केंद्र",
+        s3: "मेरा टोकन", s3s: "गेट पास", s4: "लाइव कतार", s4s: "अभी किसकी तुलाई", s5: "भुगतान", s5s: "पैसे की स्थिति",
+        p1t: "चरण 1 — किसान पंजीकरण",
+        p1s: "यह केवल एक बार भरना है। पंजीकरण के बाद आप अपने ज़िले के किसी भी खरीद केंद्र में स्लॉट बुक कर सकते हैं। सभी जानकारी आपके भूमि रिकॉर्ड से मिलान की जाती है।",
+        yourDetails: "आपकी जानकारी", yourDetailsH: "* वाले खाने भरना ज़रूरी है।",
+        fName: "पूरा नाम *", fMobile: "मोबाइल नंबर *", fVillage: "गाँव *", fDistrict: "ज़िला *",
+        fLand: "भूमि रिकॉर्ड नंबर *", fArea: "ज़मीन (एकड़) *", fBank: "भुगतान के लिए बैंक खाता *", fLang: "SMS की भाषा",
+        btnRegister: "मेरा पंजीकरण करें", btnOtp: "इसके बजाय OTP से सत्यापन", regOk: "पंजीकरण पूरा हुआ।", goBook: "स्लॉट बुकिंग पर जाएँ",
+        p2t: "चरण 2 — स्लॉट बुक करें",
+        p2s: "अपनी फसल और मात्रा चुनिए, फिर केंद्र चुनिए। हर केंद्र के आगे दिखाया गया प्रतीक्षा समय जीवित है — यह उस मंडी में इस समय खड़ी ट्रॉलियों से निकाला जाता है।",
+        q1: "1. आप कौन सी फसल बेच रहे हैं?", wheat: "गेहूँ", paddy: "धान", maize: "मक्का", cotton: "कपास",
+        q2: "2. कितनी मात्रा ला रहे हैं?", q2h: "ट्रॉली में गिनिए। एक ट्रॉली = 25 क्विंटल मानी जाती है।", trolleys: "ट्रॉलियाँ",
+        q3: "3. केंद्र चुनिए", q3h: "चुनने के लिए किसी पंक्ति पर क्लिक कीजिए। हरा मतलब अभी कतार छोटी है।",
+        thCentre: "केंद्र", thDist: "दूरी", thYard: "खड़ी ट्रॉलियाँ", thWait: "प्रतीक्षा समय", thDate: "अगली तारीख",
+        q4: "4. पुष्टि करें", btnBook: "बुकिंग पक्की करें और टोकन लें",
+        p3t: "चरण 3 — मेरा टोकन", p3s: "यही आपका गेट पास है। केंद्र के गेट पर यह स्क्रीन या SMS दिखाइए। यह बिना इंटरनेट भी चलता है।",
+        noTokenT: "अभी कोई बुकिंग नहीं है।", noTokenS: "पहले स्लॉट बुक कीजिए, फिर टोकन यहाँ दिखेगा।", goBook2: "स्लॉट बुक करें",
+        tokenNo: "आपका टोकन नंबर", whenLeave: "घर से कब निकलना है?",
+        whenLeaveH: "कतार आगे बढ़ने के साथ यह समय अपने आप डेटाबेस से बदलता रहता है। किसी तय समय पर पहुँचने की ज़रूरत नहीं।",
+        leaveHome: "घर से निकलें", ahead: "आपसे आगे ट्रॉलियाँ", rate: "प्रति घंटा तुलाई",
+        changed: "इरादा बदल गया?", changedH: "रद्द करने पर आपकी बारी अगले किसान को मिल जाती है और कल सुबह की पहली बारी आपकी रहती है।",
+        btnCancel: "मेरा टोकन रद्द करें", btnQueue: "लाइव कतार देखें",
+        p4t: "चरण 4 — लाइव कतार", p4s: "यह केंद्र की असली कतार है जो SQLite में संचित है। पीला डिब्बा वह टोकन है जिसकी अभी तुलाई हो रही है।",
+        qUpdated: "डेटाबेस से रीयल-टाइम अपडेट होता है।", nowWeigh: "अभी तुलाई", eta: "आपकी बारी लगभग",
+        qLegend: "स्लेटी = हो चुका · पीला = अभी तुलाई · हरा = आप · सफेद = प्रतीक्षा में",
+        otherCentres: "दूसरे केंद्रों पर प्रतीक्षा", otherCentresH: "अगर आज कोई दूसरा केंद्र बहुत तेज़ है तो आप अपना टोकन वहाँ बदल सकते हैं।",
+        p5t: "चरण 5 — खरीद और भुगतान की स्थिति",
+        p5s: "गेट में घुसने से लेकर बैंक में पैसा आने तक हर चरण, और साथ में 72 घंटे की क़ानूनी समय-सीमा की उल्टी गिनती।",
+        progress: "आपकी बिक्री की प्रगति", t1: "स्लॉट बुक हुआ", t2: "गेट के भीतर आए", t3: "तुलाई — 74.6 क्विंटल",
+        t3s: "नमी 11.2% · स्वीकृत", t4: "जे-फॉर्म जारी", t5: "बैंक में पैसा जमा", t5s: "15 अप्रैल, 3:20 बजे तक देय",
+        amount: "आपको मिलने वाली राशि", lateH: "अगर भुगतान देर से हो",
+        lateS: "अगर 72 घंटे बिना भुगतान बीत जाएँ तो जिला खाद्य अधिकारी के पास शिकायत अपने आप दर्ज हो जाती है और शिकायत नंबर आपको SMS से मिल जाता है।",
+        btnJform: "जे-फॉर्म डाउनलोड करें (PDF)", btnComplaint: "शिकायत दर्ज करें",
+        p6t: "मंडी अधिकारी स्क्रीन — पायल केंद्र, गेट 1",
+        p6s: "अधिकारी यहाँ से टोकन बुलाता है। हर क्लिक डेटाबेस में दर्ज होता है और किसान की स्क्रीन बदल देता है।",
+        nowWeigh2: "अभी तुलाई", btnNext: "अगला टोकन बुलाएँ", btnNoShow: "अनुपस्थित दर्ज करें", btnSlow: "कांटे में खराबी बताएँ",
+        officerNote: "कांटे में खराबी दर्ज होते ही हर किसान को दिखने वाला प्रतीक्षा समय बढ़ जाता है और रुकने का संदेश चला जाता है।",
+        todayList: "आज की टोकन सूची", thToken: "टोकन", thFarmer: "किसान", thStatus: "स्थिति",
+        todayStats: "आज इस केंद्र पर", statDone: "तुली ट्रॉलियाँ", statWait: "मंडी में प्रतीक्षा", statRate: "प्रति घंटा",
+        inboxT: "SMS सूचनाएँ", inboxEmpty: "डेटाबेस में दर्ज संदेश यहाँ दिखेंगे।",
+        inboxNote: "यहाँ दिखने वाला हर संदेश डेटाबेस के SMS लॉग में सुरक्षित रहता है।",
+        tabOverview: "सारांश", tabRates: "आज की दरें", tabQueue: "कतार नियंत्रण", tabFarmers: "सभी किसान",
+        ovH: "आज इस केंद्र पर काम की स्थिति", ovHs: "SQLite से लाइव आंकड़े: कितने टोकन पूरे हुए, मंडी में कितने हैं, और बाकी कितने हैं।",
+        ovTotal: "आज कुल टोकन", ovDone: "पूरा हुआ (तुल गया)", ovYard: "अभी मंडी में मौजूद", ovLeft: "बाकी (अभी तुलना है)",
+        ovNow: "अभी की स्थिति", ovNotArrived: "अभी घर से नहीं निकले",
+        rtH: "आज की खरीद दर तय करें", rtHs: "यह सीधे SQLite डेटाबेस को अपडेट करता है और सभी किसानों को तुरंत दिखता है।",
+        thCrop: "फसल", thRate: "दर (₹ प्रति क्विंटल)", btnUpdateRate: "दरें अपडेट करें और किसानों को बताएँ",
+        flH: "पूरी किसान सूची — आज", fAll: "सभी", fDone: "हो गया", fYard: "मंडी में", fHome: "अभी नहीं पहुँचे",
+        thCropCol: "फसल", statDoneL: "तुली ट्रॉलियाँ", statWaitL: "मंडी में प्रतीक्षा", statRateL: "प्रति घंटा",
+        rateCardH: "आज इस केंद्र की दर", rateCardHs: "आज सुबह मंडी अधिकारी द्वारा तय की गई। इसी से आपका भुगतान निकाला जाता है।",
+        logout: "लॉग आउट", loginH: "मंडी अधिकारी लॉगिन", loginS: "यह भाग सीमित है। केवल सरकार द्वारा जारी आईडी वाला अधिकारी ही अंदर जा सकता है।",
+        loginId: "अधिकारी आईडी", loginPw: "पासवर्ड", loginErr: "आईडी या पासवर्ड गलत है। फिर से कोशिश करें।",
+        btnLogin: "लॉगिन करें", loginCancel: "रद्द करें",
+        loginIssued: "अधिकारी आईडी और पासवर्ड उपभोक्ता मामले विभाग द्वारा जारी किए जाते हैं।",
+        loginDemo: "प्रोटोटाइप डेमो लॉगिन — आईडी: PYL2026 · पासवर्ड: mandi123",
+        loginOk: "सफलतापूर्वक लॉगिन हुआ।", logoutMsg: "अधिकारी स्क्रीन से लॉग आउट हो गया।",
+        rtPickCentre: "जिस केंद्र की दर तय करनी है उसे चुनिए:",
+        rtAllH: "सभी केंद्रों की दरें एक नज़र में", rtAllHs: "₹ प्रति क्विंटल। SQLite डेटाबेस में सुरक्षित।",
+        qtl: n => `= ${n * 25} क्विंटल`,
+        regOkLine: m => `किसान आईडी FID-4207 डेटाबेस में सुरक्षित हुई। पुष्टि का SMS दर्ज किया गया।`,
+        sumCrop: "फसल", sumQty: "मात्रा", sumCentre: "केंद्र", sumDate: "तारीख", sumWait: "अनुमानित प्रतीक्षा",
+        kvCentre: "केंद्र", kvDate: "तारीख", kvCrop: "फसल", kvQty: "मात्रा", kvFarmer: "किसान", kvStatus: "स्थिति",
+        statusBooked: "बुक — अभी घर से नहीं निकले",
+        leaveNote: "रास्ते में 40 मिनट। रीयल-टाइम बदलाव डेटाबेस से ट्रैक होते हैं।",
+        leaveNoteSlow: "अभी तुलाई धीमी है। घर पर ही रुकिए — निकलने का समय SMS से बता देंगे।",
+        pickFirst: "पहले केंद्र चुनिए।",
+        booked: "बुकिंग पक्की हुई और डेटाबेस में दर्ज हो गई।",
+        cancelled: "टोकन डेटाबेस में रद्द कर दिया गया।",
+        otpToast: "9876543210 पर OTP भेजा गया।",
+        jformToast: "जे-फॉर्म JF/PB/2026/88421 डाउनलोड हो गया।",
+        complaintToast: "शिकायत GRV-2026-1187 जिला खाद्य अधिकारी के पास दर्ज हुई।",
+        switched: "टोकन नए केंद्र पर डेटाबेस में अपडेट हो गया।",
+        noShowToast: "टोकन अनुपस्थित दर्ज हुआ।",
+        slowToast: "कांटे की खराबी डेटाबेस में दर्ज हो गई।",
+        waitU: "प्रतीक्षा", tomorrow: "कल", switchBtn: "यहाँ बदलें",
+        stDone: "तुल गया", stNow: "तुलाई", stGate: "गेट पर", stLeft: "निकल चुके", stHome: "अभी घर पर",
+        bkRosterH: "किसान स्लॉट बुकिंग सूची",
+        bkRosterHs: "आज खरीद स्लॉट बुक करने वाले सभी किसानों की लाइव संख्या और विवरण।",
+        statFarmersBooked: "कुल बुक किसान",
+        statTrolleysBooked: "बुक ट्रॉलियाँ",
+        statQuintalsBooked: "कुल मात्रा बुक"
+      }
+    };
+
+    const CROP_ICON = { wheat: "🌾", paddy: "🌱", maize: "🌽", cotton: "☁️" };
+    const OFFICER_CRED = { id: 'PYL2026', pw: 'mandi123', name: { en: 'Amanpreet Kaur', hi: 'अमनप्रीत कौर' } };
+
+    /* ===================== STATE ===================== */
+    let lang = 'en', role = 'farmer', page = 1, crop = 'wheat', qty = 3, centre = 0,
+      registered = false, hasToken = false, serving = 40, ahead = 18, rate = 9, slow = false, msgs = [],
+      officerTab = 'ov', farmerFilter = 'all', TOTAL_TODAY = 60, bookedQty = 75.0, bookedCentreIndex = 0, officerLoggedIn = false;
+
+    let CENTRES = [
+      { id: 0, en: "Payal Centre", hi: "पायल केंद्र", km: 22, yard: 6, pct: 18, w: "35 min", wh: "35 मिनट" },
+      { id: 1, en: "Khanna Grain Market", hi: "खन्ना अनाज मंडी", km: 14, yard: 18, pct: 34, w: "1 hr 10 min", wh: "1 घंटा 10 मिनट" },
+      { id: 2, en: "Doraha Centre", hi: "दोराहा केंद्र", km: 19, yard: 31, pct: 62, w: "2 hr 20 min", wh: "2 घंटा 20 मिनट" },
+      { id: 3, en: "Sahnewal Centre", hi: "साहनेवाल केंद्र", km: 8, yard: 52, pct: 94, w: "4 hr 00 min", wh: "4 घंटा 00 मिनट" }
+    ];
+
+    let RATES = [
+      { wheat: 2425, paddy: 2300, maize: 2225, cotton: 7521 },
+      { wheat: 2410, paddy: 2290, maize: 2210, cotton: 7480 },
+      { wheat: 2400, paddy: 2280, maize: 2200, cotton: 7450 },
+      { wheat: 2440, paddy: 2310, maize: 2230, cotton: 7550 }
+    ];
+    let ratesUpdatedAt = ["today, 9:15 am", "today, 8:50 am", "yesterday, 6:30 pm", "today, 9:02 am"];
+    let rateCentre = 0;
+    let FARMERS_LIST = [];
+    let currentGateCode = "PB-PYL-0042";
+    let currentTokenNo = "T-42";
+    let BOOKING_STATS = { total_persons_booked: 11, total_trolleys_booked: 25, total_quintals_booked: 625.0 };
+    let currentFarmer = null;
+
+    const $ = id => document.getElementById(id);
+    const t = k => {
+      const pack = T[lang] || T.en;
+      const v = pack[k];
+      return v === undefined ? T.en[k] : v;
+    };
+
+    /* ===================== BACKEND SYNC ===================== */
+    async function fetchBackendState() {
+      try {
+        const mob = (role === 'officer') ? '' : (currentFarmer ? currentFarmer.mobile : '');
+        const res = await fetch(`/api/state?role=${role}&mobile=${encodeURIComponent(mob)}&farmer_id=${encodeURIComponent(currentFarmer ? currentFarmer.id : '')}`);
+        const data = await res.json();
+        if (data.status === 'success') {
+          if (data.centres && data.centres.length) {
+            CENTRES = data.centres.map(c => ({
+              id: c.id,
+              en: c.name_en,
+              hi: c.name_hi,
+              km: c.km,
+              yard: c.yard,
+              pct: c.pct,
+              w: c.w,
+              wh: c.wh
+            }));
+          }
+          if (data.rates && data.rates.length) {
+            RATES = data.rates.map(r => ({
+              wheat: r.wheat,
+              paddy: r.paddy,
+              maize: r.maize,
+              cotton: r.cotton
+            }));
+            ratesUpdatedAt = data.rates.map(r => r.updated_at || "today, 9:15 am");
+          }
+          if (data.queue) {
+            serving = data.queue.serving;
+            ahead = data.queue.ahead;
+            rate = data.queue.rate;
+            slow = !!data.queue.is_slow;
+            TOTAL_TODAY = data.queue.total_today || 60;
+          }
+          if (data.booking_stats) {
+            BOOKING_STATS = data.booking_stats;
+          }
+          if (data.token && currentFarmer) {
+            hasToken = true;
+            currentTokenNo = `T-${data.token.token_no}`;
+            currentGateCode = data.token.gate_code || "PB-PYL-0042";
+            crop = data.token.crop || 'wheat';
+            qty = data.token.qty || 3;
+            bookedQty = data.token.quintals || 75.0;
+            bookedCentreIndex = data.token.centre_id || 0;
+            centre = bookedCentreIndex;
+          } else {
+            hasToken = false;
+          }
+          if (data.sms) {
+            msgs = data.sms;
+          }
+          renderAll();
+          if (role === 'officer') {
+            renderBookedRoster();
+          }
+        }
+      } catch (e) {
+        console.error("Backend fetch error:", e);
+      }
+    }
+
+    async function fetchOfficerFarmers() {
+      try {
+        const res = await fetch('/api/officer/farmers');
+        const data = await res.json();
+        if (data.status === 'success' && data.farmers) {
+          FARMERS_LIST = data.farmers;
+          if (data.total_persons_booked !== undefined) {
+            BOOKING_STATS = {
+              total_persons_booked: data.total_persons_booked,
+              total_trolleys_booked: data.total_trolleys_booked,
+              total_quintals_booked: data.total_quintals_booked
+            };
+          }
+          renderOfficer();
+          renderBookedRoster();
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    /* ===================== NAV ===================== */
+    function go(n) {
+      page = n;
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('on'));
+      $('p' + n).classList.add('on');
+      [...$('stepbar').querySelectorAll('button')].forEach((b, i) => {
+        b.removeAttribute('aria-current');
+        b.classList.toggle('done', i + 1 < n);
+        if (i + 1 === n) b.setAttribute('aria-current', 'page');
+      });
+      window.scrollTo({ top: 0 });
+    }
+    function setRole(r) {
+      if (r === 'officer' && !officerLoggedIn) { openLogin(); return; }
+      role = r;
+      $('r-farmer').setAttribute('aria-pressed', r === 'farmer');
+      $('r-officer').setAttribute('aria-pressed', r === 'officer');
+      $('stepbar').style.display = r === 'officer' ? 'none' : '';
+      $('officerBadge').style.display = (r === 'officer') ? 'flex' : 'none';
+      fetchBackendState();
+      if (r === 'officer') {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('on'));
+        $('p6').classList.add('on');
+        page = 6;
+        fetchOfficerFarmers();
+        window.scrollTo({ top: 0 });
+      } else {
+        go(hasToken ? 3 : (registered ? 2 : 1));
+      }
+    }
+    function openLogin() {
+      $('loginOverlay').style.display = 'flex';
+      $('li-id').value = ''; $('li-pw').value = ''; $('loginErr').style.display = 'none';
+      setTimeout(() => $('li-id').focus(), 50);
+    }
+    function closeLogin() {
+      $('loginOverlay').style.display = 'none';
+      $('r-officer').setAttribute('aria-pressed', 'false');
+      $('r-farmer').setAttribute('aria-pressed', 'true');
+    }
+    function officerLogin() {
+      const id = $('li-id').value.trim().toUpperCase(), pw = $('li-pw').value;
+      if (id === OFFICER_CRED.id && pw === OFFICER_CRED.pw) {
+        officerLoggedIn = true;
+        $('loginOverlay').style.display = 'none';
+        $('officerNameTag').textContent = OFFICER_CRED.name[lang];
+        $('officerIdTag').textContent = '· ' + OFFICER_CRED.id;
+        toast(t('loginOk'));
+        setRole('officer');
+      } else {
+        $('loginErr').style.display = 'block';
+      }
+    }
+    function officerLogout() {
+      officerLoggedIn = false;
+      toast(t('logoutMsg'));
+      setRole('farmer');
+    }
+    function setLang(l) {
+      lang = l; document.documentElement.lang = l;
+      $('l-en').setAttribute('aria-pressed', l === 'en');
+      $('l-hi').setAttribute('aria-pressed', l === 'hi');
+      document.querySelectorAll('[data-t]').forEach(el => {
+        const pack = T[l] || T.en;
+        const v = pack[el.dataset.t] ?? T.en[el.dataset.t];
+        if (typeof v === 'string') el.textContent = v;
+      });
+      $('brandSub').textContent = t('brandSub');
+      $('qtlLine').textContent = t('qtl')(qty);
+      if (officerLoggedIn) $('officerNameTag').textContent = OFFICER_CRED.name[lang];
+      renderAll();
+    }
+
+    /* ===================== 1 REGISTER ===================== */
+    async function registerFarmer() {
+      const name = $('f-name').value.trim();
+      const rawMobile = $('f-mobile').value.trim();
+      const mobile = rawMobile.replace(/\s+/g, '');
+      const village = $('f-village').value.trim();
+      const district = $('f-district').value;
+      const land_record = $('f-land').value.trim();
+      const land_area = $('f-area').value;
+      const bank = $('f-bank').value.trim();
+      const smslang = $('f-smslang').value;
+
+      if (!name || !mobile) { toast('Please fill name and mobile.'); return; }
+
+      // Clear previous notifications immediately from UI!
+      msgs = [];
+      renderInbox(false);
+
+      try {
+        const res = await fetch('/api/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, mobile, village, district, land_record, land_area, bank, lang: smslang })
+        });
+        const data = await res.json();
+        if (data.status === 'success') {
+          registered = true;
+          currentFarmer = {
+            id: data.farmer_id,
+            name: data.name,
+            mobile: data.mobile,
+            bank: bank || 'SBI ••••4471'
+          };
+
+          $('regDone').style.display = '';
+          $('regOkLine').textContent = lang === 'hi'
+            ? `किसान आईडी ${data.farmer_id} (${data.name}) डेटाबेस में सुरक्षित हुई। नया पुष्टिकरण SMS ${data.mobile} पर भेजा गया।`
+            : `Farmer ID ${data.farmer_id} (${data.name}) saved in database. Fresh confirmation SMS sent to ${data.mobile}.`;
+          toast(t('regOk'));
+          await fetchBackendState();
+        } else {
+          toast(data.message || 'Registration failed');
+        }
+      } catch (e) {
+        console.error("Register error:", e);
+        toast(lang === 'hi' ? 'सर्वर से संपर्क नहीं हो सका। कृपया बैकएंड जांचें।' : 'Cannot connect to backend server.');
+      }
+    }
+
+    /* ===================== 2 BOOK ===================== */
+    function pickCrop(el, c) {
+      crop = c;
+      document.querySelectorAll('#cropTiles .tile').forEach(x => x.setAttribute('aria-pressed', 'false'));
+      el.setAttribute('aria-pressed', 'true'); renderSummary(); renderFarmerRateStrip();
+    }
+    function bump(n) { qty = Math.max(1, Math.min(9, qty + n)); $('qty').textContent = qty; $('qtlLine').textContent = t('qtl')(qty); renderSummary(); renderFarmerRateStrip(); }
+    function pickCentre(i) { centre = i; renderCentreTable(); renderSummary(); renderFarmerRateStrip(); }
+
+    function renderCentreTable() {
+      const tb = $('centreRows'); tb.innerHTML = '';
+      CENTRES.forEach((c, i) => {
+        const col = c.pct < 30 ? 'var(--green)' : c.pct < 70 ? 'var(--gold)' : 'var(--red)';
+        const tr = document.createElement('tr');
+        tr.className = 'pickable' + (i === centre ? ' picked' : '');
+        tr.onclick = () => pickCentre(i);
+        tr.innerHTML = `<td><b>${c[lang]}</b></td><td>${c.km} ${lang === 'hi' ? 'किमी' : 'km'}</td>
+      <td>${c.yard}<div class="bar"><i style="width:${c.pct}%;background:${col}"></i></div></td>
+      <td><b>${lang === 'hi' ? c.wh : c.w}</b></td><td>${t('tomorrow')}</td>`;
+        tb.appendChild(tr);
+      });
+    }
+    function renderSummary() {
+      const c = CENTRES[centre] || CENTRES[0];
+      $('summary').innerHTML = `
+   <dt>${t('sumCrop')}</dt><dd>${t(crop)}</dd>
+   <dt>${t('sumQty')}</dt><dd>${qty} ${t('trolleys')} (${qty * 25} ${lang === 'hi' ? 'क्विंटल' : 'quintals'})</dd>
+   <dt>${t('sumCentre')}</dt><dd>${c[lang]}</dd>
+   <dt>${t('sumDate')}</dt><dd>${t('tomorrow')}, 12 ${lang === 'hi' ? 'अप्रैल' : 'April'} 2026</dd>
+   <dt>${t('sumWait')}</dt><dd>${lang === 'hi' ? c.wh : c.w}</dd>`;
+    }
+
+    async function bookSlot() {
+      if (!registered) { toast(lang === 'hi' ? 'पहले पंजीकरण कीजिए।' : 'Please register first.'); go(1); return; }
+      try {
+        const res = await fetch('/api/book-slot', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            crop: crop,
+            qty: qty,
+            centre_id: centre,
+            farmer_id: currentFarmer.id,
+            farmer_name: currentFarmer.name,
+            mobile: currentFarmer.mobile
+          })
+        });
+        const data = await res.json();
+        if (data.status === 'success') {
+          hasToken = true;
+          currentTokenNo = data.token_no;
+          currentGateCode = data.gate_code;
+          bookedCentreIndex = centre;
+          toast(t('booked'));
+          await fetchBackendState();
+          go(3);
+        }
+      } catch (e) {
+        toast("Booking error");
+      }
+    }
+
+    async function cancelToken() {
+      try {
+        const res = await fetch('/api/cancel-token', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ farmer_id: currentFarmer.id })
+        });
+        const data = await res.json();
+        if (data.status === 'success') {
+          hasToken = false;
+          toast(t('cancelled'));
+          await fetchBackendState();
+        }
+      } catch (e) {
+        toast("Cancel error");
+      }
+    }
+
+    async function switchTo(i) {
+      try {
+        const res = await fetch('/api/switch-centre', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ centre_id: i, farmer_id: currentFarmer.id })
+        });
+        const data = await res.json();
+        if (data.status === 'success') {
+          centre = i;
+          bookedCentreIndex = i;
+          toast(t('switched'));
+          fetchBackendState();
+        }
+      } catch (e) {
+        toast("Switch error");
+      }
+    }
+
+    /* ===================== 3/4 TOKEN + QUEUE ===================== */
+    function renderToken() {
+      if (!hasToken) {
+        $('noToken').style.display = '';
+        $('hasToken').style.display = 'none';
+        return;
+      }
+      $('noToken').style.display = 'none';
+      $('hasToken').style.display = '';
+
+      const c = CENTRES[bookedCentreIndex] || CENTRES[0];
+      $('tokenN').textContent = currentTokenNo;
+      $('gateCodeLine').textContent = `GATE CODE ${currentGateCode}`;
+      $('tokenLine').textContent = `${t(crop)} · ${qty} ${t('trolleys')} · ${c[lang]}`;
+      const fName = currentFarmer ? currentFarmer.name : 'Farmer';
+      const fId = currentFarmer ? currentFarmer.id : '';
+      $('tokenKv').innerHTML = `
+    <dt>${t('kvFarmer')}</dt><dd>${fName} · ${fId}</dd>
+    <dt>${t('kvCentre')}</dt><dd>${c[lang]}</dd>
+    <dt>${t('kvDate')}</dt><dd>${t('tomorrow')}, 12 ${lang === 'hi' ? 'अप्रैल' : 'April'} 2026</dd>
+    <dt>${t('kvStatus')}</dt><dd>${t('statusBooked')}</dd>`;
+      $('qCentre').textContent = `${c[lang]} — ${lang === 'hi' ? 'गेट 1' : 'Gate 1'}`;
+    }
+
+    function renderQueue() {
+      const row = $('queueRow'); row.innerHTML = '';
+      const start = serving - 3;
+      for (let i = start; i <= serving + ahead + 1; i++) {
+        const s = document.createElement('span');
+        s.className = 'qn' + (i < serving ? ' done' : i === serving ? ' now' : (i === serving + ahead + 1 && hasToken) ? ' me' : '');
+        s.textContent = i; row.appendChild(s);
+      }
+      $('servingN').textContent = serving; $('servingN2').textContent = serving;
+      $('myPos').textContent = ahead;
+      const mins = Math.round(ahead / rate * 60);
+      $('etaN').textContent = lang === 'hi' ? `${Math.floor(mins / 60)} घं ${mins % 60} मि` : `${Math.floor(mins / 60)}h ${mins % 60}m`;
+      $('aheadN').textContent = ahead; $('rateN').textContent = rate;
+      $('statDone').textContent = serving - 1; $('statWait').textContent = ahead; $('statRate').textContent = rate;
+
+      const ot = $('otherRows'); ot.innerHTML = '';
+      CENTRES.forEach((c, i) => {
+        if (i === centre) return;
+        const col = c.pct < 30 ? 'var(--green)' : c.pct < 70 ? 'var(--gold)' : 'var(--red)';
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td><b>${c[lang]}</b></td><td>${c.yard}<div class="bar"><i style="width:${c.pct}%;background:${col}"></i></div></td>
+      <td><b>${lang === 'hi' ? c.wh : c.w}</b></td>
+      <td style="text-align:right"><button class="btn out" style="padding:7px 13px;font-size:.85rem" onclick="switchTo(${i})">${t('switchBtn')}</button></td>`;
+        ot.appendChild(tr);
+      });
+    }
+
+    function renderLeave() {
+      const drive = 40, buffer = 10;
+      const mins = Math.round(ahead / rate * 60);
+      const base = new Date(); base.setHours(9, 42, 0, 0);
+      const lv = new Date(base.getTime() + Math.max(0, mins - drive - buffer) * 60000);
+      const hh = ((lv.getHours() + 11) % 12) + 1, mm = String(lv.getMinutes()).padStart(2, '0');
+      $('leaveTime').textContent = slow ? '—' : `${hh}:${mm}`;
+      $('leaveNote').textContent = slow ? t('leaveNoteSlow') : t('leaveNote');
+    }
+
+    /* ===================== OFFICER ===================== */
+    function statusMeta(st) {
+      const map = {
+        done: ['', t('stDone')],
+        weighing: ['w', t('stNow')],
+        atgate: ['g', t('stGate')],
+        enroute: ['b', t('stLeft')],
+        home: ['r', t('stHome')],
+        noshow: ['r', 'No-Show'],
+        cancelled: ['r', 'Cancelled']
+      };
+      return map[st] || ['', st];
+    }
+
+    function renderOfficer() {
+      const tb = $('officerRows'); tb.innerHTML = '';
+      FARMERS_LIST.forEach(f => {
+        if (farmerFilter === 'done' && f.status !== 'done') return;
+        if (farmerFilter === 'yard' && !(f.status === 'weighing' || f.status === 'atgate')) return;
+        if (farmerFilter === 'home' && !(f.status === 'home' || f.status === 'enroute')) return;
+        const [cls, txt] = statusMeta(f.status);
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td><b>${f.n}</b></td><td>${f.name}</td><td>${CROP_ICON[f.crop] || ''} ${t(f.crop) || f.crop}</td><td>${f.q}</td><td><span class="tag ${cls}">${txt}</span></td>`;
+        tb.appendChild(tr);
+      });
+      const cur = FARMERS_LIST.find(f => f.n === serving);
+      if (cur) $('servingName').textContent = `${cur.name} · ${cur.q} ${t('trolleys')} · ${t(cur.crop) || cur.crop}`;
+      renderOverview();
+    }
+
+    function filterFarmers(f, el) {
+      farmerFilter = f;
+      document.querySelectorAll('.fbtn').forEach(b => b.setAttribute('aria-pressed', 'false'));
+      el.setAttribute('aria-pressed', 'true');
+      renderOfficer();
+    }
+
+    function setOfficerTab(tab) {
+      officerTab = tab;
+      ['ov', 'rt', 'qu', 'fl'].forEach(k => {
+        $('ot-' + k).setAttribute('aria-pressed', k === tab);
+        $('ot-panel-' + k).style.display = k === tab ? '' : 'none';
+      });
+      if (tab === 'rt') renderRateBoard();
+      if (tab === 'fl') fetchOfficerFarmers();
+      if (tab === 'ov') renderOverview();
+    }
+
+    function renderBookedRoster() {
+      const count = BOOKING_STATS.total_persons_booked || FARMERS_LIST.length || 12;
+      const trolleys = BOOKING_STATS.total_trolleys_booked || 28;
+      const quintals = BOOKING_STATS.total_quintals_booked || 700.0;
+
+      if ($('bkCount')) $('bkCount').textContent = count;
+      if ($('bkTrolleys')) $('bkTrolleys').textContent = trolleys;
+      if ($('bkQuintals')) $('bkQuintals').textContent = `${quintals} ${lang === 'hi' ? 'क्विंटल' : 'qtl'}`;
+      if ($('bkBadge')) $('bkBadge').textContent = `${count} ${lang === 'hi' ? 'किसानों ने स्लॉट बुक किया' : 'Farmers Booked'}`;
+
+      const tb = $('bookedRosterRows');
+      if (!tb) return;
+      tb.innerHTML = '';
+      FARMERS_LIST.forEach(f => {
+        const [cls, txt] = statusMeta(f.status);
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+      <td><b>T-${f.n}</b></td>
+      <td><b>${f.name}</b></td>
+      <td><span class="note">${f.mobile || '—'}</span></td>
+      <td>${CROP_ICON[f.crop] || ''} ${t(f.crop) || f.crop}</td>
+      <td>${f.q}</td>
+      <td>${f.quintals || f.q * 25} qtl</td>
+      <td>${f.centre || 'Payal Centre'}</td>
+      <td><span class="tag ${cls}">${txt}</span></td>
+    `;
+        tb.appendChild(tr);
+      });
+    }
+
+    function renderOverview() {
+      const doneClamped = Math.max(0, serving - 1 - 35);
+      const yard = Math.min(12, ahead) + (FARMERS_LIST.filter(f => f.status === 'atgate' || f.status === 'weighing').length);
+      const left = Math.max(0, TOTAL_TODAY - doneClamped);
+      const notArrived = FARMERS_LIST.filter(f => f.status === 'home' || f.status === 'enroute').length;
+
+      $('ovTotal').textContent = TOTAL_TODAY;
+      $('ovDone').textContent = doneClamped;
+      $('ovYard').textContent = Math.min(yard, left);
+      $('ovLeft').textContent = left;
+      $('ovServing').textContent = serving;
+      $('ovRate').textContent = rate;
+      $('ovNotArrived').textContent = notArrived;
+      const pct = Math.round(doneClamped / TOTAL_TODAY * 100);
+      $('ovBar').style.width = pct + '%';
+      $('ovBarLabel').textContent = lang === 'hi'
+        ? `आज ${TOTAL_TODAY} में से ${doneClamped} टोकन पूरे हुए (${pct}%)`
+        : `${doneClamped} of ${TOTAL_TODAY} tokens completed today (${pct}%)`;
+
+      renderBookedRoster();
+    }
+
+    async function officerCallNext() {
+      try {
+        const res = await fetch('/api/officer/call-next', { method: 'POST' });
+        const data = await res.json();
+        if (data.status === 'success') {
+          toast(`Called Token ${data.serving}`);
+          fetchBackendState();
+          fetchOfficerFarmers();
+        }
+      } catch (e) {
+        toast("Call next error");
+      }
+    }
+
+    async function officerNoShow() {
+      try {
+        const res = await fetch('/api/officer/no-show', { method: 'POST' });
+        const data = await res.json();
+        if (data.status === 'success') {
+          toast(t('noShowToast'));
+          fetchBackendState();
+          fetchOfficerFarmers();
+        }
+      } catch (e) {
+        toast("Error");
+      }
+    }
+
+    async function officerToggleDelay() {
+      try {
+        const res = await fetch('/api/officer/toggle-delay', { method: 'POST' });
+        const data = await res.json();
+        if (data.status === 'success') {
+          toast(data.is_slow ? t('slowToast') : "Weighbridge delay resolved");
+          fetchBackendState();
+        }
+      } catch (e) {
+        toast("Error");
+      }
+    }
+
+    /* ---- rate board ---- */
+    function renderRateCentreSeg() {
+      const seg = $('rateCentreSeg'); seg.innerHTML = '';
+      CENTRES.forEach((c, i) => {
+        const b = document.createElement('button');
+        b.textContent = c[lang];
+        b.setAttribute('aria-pressed', i === rateCentre);
+        b.onclick = () => { rateCentre = i; renderRateBoard(); };
+        seg.appendChild(b);
+      });
+    }
+
+    function renderRateBoard() {
+      renderRateCentreSeg();
+      const tb = $('rateRows'); tb.innerHTML = '';
+      const r = RATES[rateCentre] || RATES[0];
+      Object.keys(r).forEach(c => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${CROP_ICON[c] || ''} ${t(c)}</td>
+      <td><input class="rateinput" type="number" id="ri-${c}" value="${r[c]}"></td>
+      <td class="note">${lang === 'hi' ? 'प्रति क्विंटल' : 'per quintal'}</td>`;
+        tb.appendChild(tr);
+      });
+      $('rateUpdated').textContent = `${CENTRES[rateCentre][lang]} — ` + (lang === 'hi' ? 'आखिरी बार अपडेट: ' : 'Last updated: ') + ratesUpdatedAt[rateCentre];
+
+      const ov = $('rateOverviewRows'); if (ov) {
+        ov.innerHTML = '';
+        CENTRES.forEach((c, i) => {
+          const rr = RATES[i];
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td><b>${c[lang]}</b></td><td>₹${rr.wheat.toLocaleString('en-IN')}</td><td>₹${rr.paddy.toLocaleString('en-IN')}</td><td>₹${rr.maize.toLocaleString('en-IN')}</td><td>₹${rr.cotton.toLocaleString('en-IN')}</td>`;
+          ov.appendChild(tr);
+        });
+      }
+    }
+
+    async function updateRatesBackend() {
+      const wheat = parseInt($('ri-wheat').value, 10);
+      const paddy = parseInt($('ri-paddy').value, 10);
+      const maize = parseInt($('ri-maize').value, 10);
+      const cotton = parseInt($('ri-cotton').value, 10);
+
+      try {
+        const res = await fetch('/api/officer/update-rates', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ centre_id: rateCentre, wheat, paddy, maize, cotton })
+        });
+        const data = await res.json();
+        if (data.status === 'success') {
+          toast(`${data.centre_name}: Rates updated in database`);
+          fetchBackendState();
+        }
+      } catch (e) {
+        toast("Update failed");
+      }
+    }
+
+    function renderFarmerRateStrip() {
+      const r = RATES[centre] || RATES[0];
+      const strip = $('rateStrip'); strip.innerHTML = '';
+      Object.keys(r).forEach(c => {
+        const d = document.createElement('div');
+        d.innerHTML = `<b>₹${r[c].toLocaleString('en-IN')}</b><span>${CROP_ICON[c]} ${t(c)}</span>`;
+        strip.appendChild(d);
+        const tag = $('rt-' + c); if (tag) tag.textContent = '₹' + r[c].toLocaleString('en-IN');
+      });
+      $('rateSetLine').textContent = `${CENTRES[centre][lang]} — ` + (lang === 'hi' ? 'आखिरी बार अपडेट: ' : 'Last updated: ') + ratesUpdatedAt[centre];
+      const est = Math.round(qty * 25 * (r[crop] || 2425));
+      $('estLine').textContent = (lang === 'hi' ? `आज की दर पर अनुमानित भुगतान: ₹${est.toLocaleString('en-IN')}` : `Estimated payment at today's rate: ₹${est.toLocaleString('en-IN')}`);
+    }
+
+    function renderPayment() {
+      const r = (RATES[bookedCentreIndex] || RATES[0])[crop] || 2425;
+      const amt = Math.round(bookedQty * r);
+      const bank = (typeof currentFarmer !== 'undefined' && currentFarmer && currentFarmer.bank) || ($('f-bank') ? $('f-bank').value : 'SBI ••••4471'); $('payAmt').textContent = '₹' + amt.toLocaleString('en-IN');
+      $('msLine').textContent = lang === 'hi'
+        ? `${bookedQty} क्विंटल × ₹${r.toLocaleString('en-IN')} एमएसपी (${CENTRES[bookedCentreIndex][lang]}) · ${bank} में`
+        : `${bookedQty} quintals × ₹${r.toLocaleString('en-IN')} MSP (${CENTRES[bookedCentreIndex][lang]}) · to ${bank}`;
+    }
+
+    /* ===================== SMS PANEL ===================== */
+    function renderInbox(isNew) {
+      const box = $('inbox');
+      const titleEl = document.querySelector('.inbox .top b');
+      const noteEl = document.querySelector('aside.side p.note');
+      const mob = $('f-mobile') ? $('f-mobile').value.trim() : '9876543210';
+
+      if (role === 'officer') {
+        const bookedCount = msgs.filter(m => m.text && (m.text.includes('Booking confirmed') || m.text.includes('स्लॉट बुक'))).length;
+        if (titleEl) titleEl.textContent = lang === 'hi' ? `📡 मंडी SMS लॉग (${bookedCount} स्लॉट बुक)` : `📡 Mandi SMS Logs (${bookedCount} Booked)`;
+        if (noteEl) noteEl.textContent = lang === 'hi' ? 'अधिकारी दृश्य: सभी किसानों को भेजे गए स्लॉट बुकिंग और रीयल-टाइम SMS यहाँ सुरक्षित हैं।' : 'Mandi Officer View: Live dispatch stream showing all farmers who booked slots today.';
+      } else {
+        if (titleEl) titleEl.textContent = lang === 'hi' ? '📱 मेरे SMS संदेश' : '📱 My SMS Notifications';
+        if (noteEl) noteEl.textContent = lang === 'hi' ? `केवल आपके पंजीकृत फोन (${mob}) पर आए SMS दिख रहे हैं।` : `Only showing SMS sent to your phone (${mob}). Other farmers' bookings are kept private.`;
+      }
+
+      if (!msgs.length) {
+        box.innerHTML = `<p class="empty">${role === 'officer' ? (lang === 'hi' ? 'कोई संदेश नहीं मिला' : 'No dispatched messages found') : t('inboxEmpty')}</p>`;
+        $('msgCount').textContent = '0';
+        return;
+      }
+
+      box.innerHTML = msgs.map((m, i) => {
+        let recipientBadge = '';
+        if (role === 'officer') {
+          const rName = m.recipient_name || (m.mobile === 'ALL_FARMERS' ? 'All Farmers' : 'Farmer');
+          const rMob = m.mobile && m.mobile !== 'ALL_FARMERS' ? ` · ${m.mobile}` : '';
+          const isBooking = m.text && (m.text.includes('Booking confirmed') || m.text.includes('स्लॉट बुक'));
+          const isReg = m.text && (m.text.includes('Registration successful') || m.text.includes('पंजीकरण'));
+          const typeTag = isBooking
+            ? `<span style="background:var(--blue-soft);color:var(--blue);padding:2px 7px;border-radius:4px;font-size:0.7rem;font-weight:700">🎟️ Slot Booked</span>`
+            : (isReg
+              ? `<span style="background:var(--green-soft);color:var(--green);padding:2px 7px;border-radius:4px;font-size:0.7rem;font-weight:700">📝 Registered</span>`
+              : `<span style="background:var(--gold-soft);color:var(--gold);padding:2px 7px;border-radius:4px;font-size:0.7rem;font-weight:700">⚠️ Mandi Alert</span>`);
+
+          recipientBadge = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:6px">
+        <div style="font-size:0.76rem;font-weight:700;color:var(--green)">👤 To: ${rName}${rMob}</div>
+        ${typeTag}
+      </div>`;
+        }
+        return `<div class="msg${i === 0 && isNew ? ' new' : ''}">
+      <div class="mt"><span>1800-180-2060</span><span>${m.tm}</span></div>
+      ${recipientBadge}
+      <pre>${m.text}</pre>
+    </div>`;
+      }).join('');
+      $('msgCount').textContent = msgs.length;
+    }
+
+    /* ===================== RESET DEMO ===================== */
+    async function resetDemoData() {
+      try {
+        const res = await fetch('/api/reset-demo', { method: 'POST' });
+        const data = await res.json();
+        if (data.status === 'success') {
+          toast("Database reset to demo state!");
+          fetchBackendState();
+          fetchOfficerFarmers();
+          go(1);
+        }
+      } catch (e) {
+        toast("Reset failed");
+      }
+    }
+
+    /* ===================== MISC & INIT ===================== */
+    let tT;
+    function toast(m) { const el = $('toast'); el.textContent = m; el.classList.add('show'); clearTimeout(tT); tT = setTimeout(() => el.classList.remove('show'), 2800); }
+
+    function renderAll() {
+      renderCentreTable();
+      renderSummary();
+      renderToken();
+      renderQueue();
+      renderLeave();
+      renderInbox(false);
+      renderFarmerRateStrip();
+      renderPayment();
+      if (officerTab === 'rt') renderRateBoard();
+      if (officerTab === 'ov') renderOverview();
+    }
+
+    // Polling every 5 seconds to reflect officer / queue changes in real-time
+    setInterval(() => {
+      fetchBackendState();
+      if (role === 'officer' && officerTab === 'fl') fetchOfficerFarmers();
+    }, 5000);
+
+    setLang('en');
+    fetchBackendState();
+    fetchOfficerFarmers();
+    go(1);
+
+    /* ===================== VOICE ASSISTANT ===================== */
+    let voicePanelOpen = false;
+    let voiceRecording = false;
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let voiceHistory = [];
+
+    function toggleVoicePanel() {
+      voicePanelOpen = !voicePanelOpen;
+      $('voicePanel').classList.toggle('open', voicePanelOpen);
+      if (voicePanelOpen) {
+        setTimeout(() => $('vpInput').focus(), 300);
+      }
+    }
+
+    function addVoiceMsg(text, type, meta) {
+      const chat = $('vpChat');
+      const div = document.createElement('div');
+      div.className = 'vp-msg ' + type;
+      let html = text;
+      if (type === 'ai' && meta) {
+        html += '<div class="detected">';
+        if (meta.crop_detected) html += `<span>🌾 ${meta.crop_detected}</span>`;
+        if (meta.location_detected) html += `<span>📍 ${meta.location_detected}</span>`;
+        html += '</div>';
+      }
+      div.innerHTML = html;
+      chat.appendChild(div);
+      chat.scrollTop = chat.scrollHeight;
+      voiceHistory.push({ text, type });
+    }
+
+    function showTyping() {
+      const chat = $('vpChat');
+      const div = document.createElement('div');
+      div.className = 'vp-typing';
+      div.id = 'vpTyping';
+      div.innerHTML = '<span></span><span></span><span></span>';
+      chat.appendChild(div);
+      chat.scrollTop = chat.scrollHeight;
+    }
+    function hideTyping() {
+      const el = $('vpTyping');
+      if (el) el.remove();
+    }
+
+    async function sendVoiceQuery(text) {
+      if (!text || !text.trim()) return;
+      addVoiceMsg(text, 'user');
+      $('vpInput').value = '';
+      showTyping();
+
+      try {
+        const res = await fetch('/api/voice-query', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text: text.trim() })
+        });
+        const data = await res.json();
+        hideTyping();
+        if (data.status === 'success') {
+          addVoiceMsg(data.response, 'ai', data.context_used);
+          speakResponse(data.response);
+        } else {
+          addVoiceMsg(data.message || 'Sorry, something went wrong.', 'system');
+        }
+      } catch (e) {
+        hideTyping();
+        addVoiceMsg('Cannot connect to server. Please check if the backend is running.', 'system');
+      }
+    }
+
+    async function sendVoiceAudio(blob) {
+      addVoiceMsg('🎙️ (Voice message sent)', 'user');
+      showTyping();
+
+      try {
+        const formData = new FormData();
+        formData.append('audio', blob, 'recording.webm');
+        const res = await fetch('/api/voice-query', {
+          method: 'POST',
+          body: formData
+        });
+        const data = await res.json();
+        hideTyping();
+        if (data.status === 'success') {
+          if (data.query) {
+            // Show what was transcribed
+            const lastUserMsg = $('vpChat').querySelector('.vp-msg.user:last-of-type');
+            if (lastUserMsg) lastUserMsg.innerHTML = `🎙️ "${data.query}"`;
+          }
+          addVoiceMsg(data.response, 'ai', data.context_used);
+          speakResponse(data.response);
+        } else {
+          addVoiceMsg(data.message || 'Could not process audio.', 'system');
+        }
+      } catch (e) {
+        hideTyping();
+        addVoiceMsg('Cannot connect to server.', 'system');
+      }
+    }
+
+    function sendVoiceText() {
+      const text = $('vpInput').value.trim();
+      if (text) sendVoiceQuery(text);
+    }
+
+    function voiceQuickQ(q) {
+      $('vpInput').value = q;
+      sendVoiceQuery(q);
+    }
+
+    /* --- Text-to-Speech --- */
+    function speakResponse(text) {
+      if (!('speechSynthesis' in window)) return;
+      // Cancel any ongoing speech
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 0.95;
+      utterance.pitch = 1;
+      // Try to pick a Hindi or English voice
+      const voices = window.speechSynthesis.getVoices();
+      const hindiVoice = voices.find(v => v.lang.startsWith('hi'));
+      const enVoice = voices.find(v => v.lang.startsWith('en') && v.name.includes('India')) ||
+        voices.find(v => v.lang.startsWith('en'));
+      // Detect if response contains Hindi/Hinglish
+      const hasHindi = /[\u0900-\u097F]/.test(text) || /\b(ji|hai|mein|ka|ki|ke|bhai|sahab|namaste)\b/i.test(text);
+      if (hasHindi && hindiVoice) {
+        utterance.voice = hindiVoice;
+        utterance.lang = 'hi-IN';
+      } else if (enVoice) {
+        utterance.voice = enVoice;
+        utterance.lang = 'en-IN';
+      }
+      window.speechSynthesis.speak(utterance);
+    }
+    // Preload voices
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    /* --- MediaRecorder (Hold-to-Record) --- */
+    const micBtn = $('vpMicBtn');
+    let micStream = null;
+
+    // Use Web Speech API for live recognition if available, otherwise MediaRecorder
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+
+    if (SpeechRecognition) {
+      recognition = new SpeechRecognition();
+      recognition.continuous = false;
+      recognition.interimResults = false;
+      // Support Hindi + English
+      recognition.lang = 'hi-IN';
+
+      recognition.onresult = function (event) {
+        const transcript = event.results[0][0].transcript;
+        stopRecordingUI();
+        if (transcript.trim()) {
+          sendVoiceQuery(transcript);
+        }
+      };
+      recognition.onerror = function (event) {
+        console.warn('Speech recognition error:', event.error);
+        stopRecordingUI();
+        if (event.error === 'no-speech') {
+          addVoiceMsg('No speech detected. Please try again.', 'system');
+        }
+      };
+      recognition.onend = function () {
+        stopRecordingUI();
+      };
+    }
+
+    function startRecordingUI() {
+      voiceRecording = true;
+      micBtn.classList.add('recording');
+      micBtn.setAttribute('aria-label', 'Recording... click to stop');
+    }
+    function stopRecordingUI() {
+      voiceRecording = false;
+      micBtn.classList.remove('recording');
+      micBtn.setAttribute('aria-label', 'Hold to record');
+    }
+
+    // Click-to-toggle recording
+    micBtn.addEventListener('click', async function () {
+      if (voiceRecording) {
+        // Stop recording
+        if (recognition) {
+          recognition.stop();
+        } else if (mediaRecorder && mediaRecorder.state === 'recording') {
+          mediaRecorder.stop();
+        }
+        stopRecordingUI();
+        return;
+      }
+
+      // Start recording
+      if (recognition) {
+        // Use Web Speech API (works well for Hinglish)
+        try {
+          recognition.lang = lang === 'hi' ? 'hi-IN' : 'en-IN';
+          recognition.start();
+          startRecordingUI();
+        } catch (e) {
+          console.warn('Speech recognition start error:', e);
+          addVoiceMsg('Microphone access denied or not available.', 'system');
+        }
+      } else {
+        // Fallback: use MediaRecorder and send audio blob
+        try {
+          micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          mediaRecorder = new MediaRecorder(micStream, { mimeType: 'audio/webm' });
+          audioChunks = [];
+          mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) audioChunks.push(e.data); };
+          mediaRecorder.onstop = () => {
+            const blob = new Blob(audioChunks, { type: 'audio/webm' });
+            if (micStream) { micStream.getTracks().forEach(t => t.stop()); micStream = null; }
+            if (blob.size > 1000) {
+              sendVoiceAudio(blob);
+            } else {
+              addVoiceMsg('Recording too short. Please try again.', 'system');
+            }
+            stopRecordingUI();
+          };
+          mediaRecorder.start();
+          startRecordingUI();
+          // Auto-stop after 15 seconds
+          setTimeout(() => {
+            if (mediaRecorder && mediaRecorder.state === 'recording') {
+              mediaRecorder.stop();
+            }
+          }, 15000);
+        } catch (e) {
+          console.warn('MediaRecorder error:', e);
+          addVoiceMsg('Microphone access denied. Please allow microphone permission.', 'system');
+        }
+      }
+    });
+
+
+
+  </script>
+
+  <!-- Indic Voice-First Agri-Advisory Widget -->
+<div class="voice-bot-section" style="margin: 20px 0; padding: 15px; background: #f9f9f9; border-radius: 8px; border: 1px solid #ddd;">
+    <h3>🎙️ Indic Voice-First Agri-Advisory Bot</h3>
+    <p id="transcription-status" style="color: #555;">Tap the button and ask for mandi prices in Hindi, English, or Hinglish (e.g., "Aloo ka bhav kya hai?")</p>
+    <button id="voiceRecordBtn" onclick="toggleVoiceRecording()" style="padding: 10px 20px; background-color: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">
+        Start Speaking
+    </button>
+    <div id="botResponseBox" style="margin-top: 10px; font-weight: bold; color: #333;"></div>
+</div>
+
+<script>
+let speechRecognition;
+let recordingActive = false;
+
+function toggleVoiceRecording() {
+    const recordBtn = document.getElementById('voiceRecordBtn');
+    const statusText = document.getElementById('transcription-status');
+    const responseBox = document.getElementById('botResponseBox');
+
+    if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+        alert("Speech recognition is not supported in this browser. Please use Google Chrome.");
+        return;
+    }
+
+    if (!recordingActive) {
+        const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
+        speechRecognition = new SpeechRecognitionAPI();
+        
+        // Set language support to Hindi / Indian English context
+        speechRecognition.lang = 'hi-IN';
+        speechRecognition.continuous = false;
+        speechRecognition.interimResults = false;
+
+        speechRecognition.onstart = function() {
+            recordingActive = true;
+            recordBtn.textContent = "Listening...";
+            recordBtn.style.backgroundColor = "#dc3545";
+            statusText.textContent = "Listening to your voice...";
+        };
+
+        speechRecognition.onresult = function(event) {
+            const spokenText = event.results[0][0].transcript;
+            statusText.textContent = `You said: "${spokenText}"`;
+            sendVoiceQueryToBackend(spokenText);
+        };
+
+        speechRecognition.onerror = function(event) {
+            console.error("Speech recognition error:", event.error);
+            resetVoiceButton();
+        };
+
+        speechRecognition.onend = function() {
+            resetVoiceButton();
+        };
+
+        speechRecognition.start();
+    } else {
+        speechRecognition.stop();
+        resetVoiceButton();
+    }
+}
+
+function resetVoiceButton() {
+    recordingActive = false;
+    const recordBtn = document.getElementById('voiceRecordBtn');
+    recordBtn.textContent = "Start Speaking";
+    recordBtn.style.backgroundColor = "#28a745";
+}
+
+function sendVoiceQueryToBackend(queryText) {
+    const responseBox = document.getElementById('botResponseBox');
+    responseBox.textContent = "Processing...";
+
+    fetch('/api/voice-query', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ query: queryText })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.status === "success") {
+            responseBox.innerHTML = `Bot: ${data.response}`;
+            
+            // Optional: Use browser Text-to-Speech to speak the answer back to the farmer
+            if ('speechSynthesis' in window) {
+                const speechUtterance = new SpeechSynthesisUtterance(data.response);
+                speechUtterance.lang = 'hi-IN'; // or 'en-IN'
+                window.speechSynthesis.speak(speechUtterance);
+            }
+        } else {
+            responseBox.textContent = "Sorry, couldn't fetch the response.";
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        responseBox.textContent = "Network error occurred.";
+    });
+}
+</script>
+
+
+</body>
+
+</html>
